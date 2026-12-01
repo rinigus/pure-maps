@@ -2,24 +2,39 @@
     "attribution": {
         "© TomTom": "https://www.tomtom.com"
     },
-    "format": "raster",
+    "first_label_layer": "Borders - Treaty label",
+    "format": "mapbox-gl",
     "keys": [
         "TOMTOM_KEY"
     ],
     "lang": {
-        "local": "NGT",
-        "int": "en-GB",
-        "en": "en-GB",
-        "fr": "fr-FR",
-        "de": "de-DE",
-        "es": "es-ES",
-        "it": "it-IT",
-        "nl": "nl-NL",
-        "pt": "pt-PT",
-        "pl": "pl-PL",
-        "ru": "ru-RU"
+        "local": "name",
+        "int": "name_en-GB",
+        "ar": "name_ar",
+        "zh-simpl": "name_zh-CN",
+        "zh": "name_zh-TW",
+        "cs": "name_cs-CZ",
+        "da": "name_da-DK",
+        "nl": "name_nl-NL",
+        "en": "name_en-GB",
+        "fi": "name_fi-FI",
+        "fr": "name_fr-FR",
+        "de": "name_de-DE",
+        "el": "name_el-GR",
+        "id": "name_id-ID",
+        "it": "name_it-IT",
+        "ja": "name_ja-JP",
+        "ko": "name_ko-KR",
+        "no": "name_nb-NO",
+        "pl": "name_pl-PL",
+        "pt": "name_pt-PT",
+        "ru": "name_ru-RU",
+        "es": "name_es-ES",
+        "sv": "name_sv-SE",
+        "th": "name_th-TH",
+        "tr": "name_tr-TR"
     },
-    "lang_key": "#LANG#",
+    "lang_key": "name",
     "light": "day",
     "name": "TomTom Day",
     "profiles": [
@@ -27,9 +42,6 @@
         "online"
     ],
     "provider": "TomTom",
-    "tile_size": 256,
-    "tile_url": [
-        "https://api.tomtom.com/map/1/tile/basic/main/{z}/{x}/{y}.png?key=#TOMTOM_KEY#&tileSize=512&view=Unified&language=#LANG#"
-    ],
+    "style_url": "https://api.tomtom.com/style/1/style/*?map=2/basic_street-light&poi=2/poi_light&key=#TOMTOM_KEY#",
     "type": "default"
 }
