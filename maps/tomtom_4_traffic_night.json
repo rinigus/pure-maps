@@ -1,0 +1,59 @@
+{
+    "attribution": {
+        "© TomTom": "https://www.tomtom.com"
+    },
+    "first_label_layer": "Borders - Treaty label",
+    "first_route_layer": "Traffic - Free flow outline",
+    "format": "mapbox-gl",
+    "keys": [
+        "TOMTOM_KEY"
+    ],
+    "lang": {
+        "local": "name",
+        "int": "name_en-GB",
+        "ar": "name_ar",
+        "zh-simpl": "name_zh-CN",
+        "zh": "name_zh-TW",
+        "cs": "name_cs-CZ",
+        "da": "name_da-DK",
+        "nl": "name_nl-NL",
+        "en": "name_en-GB",
+        "fi": "name_fi-FI",
+        "fr": "name_fr-FR",
+        "de": "name_de-DE",
+        "el": "name_el-GR",
+        "id": "name_id-ID",
+        "it": "name_it-IT",
+        "ja": "name_ja-JP",
+        "ko": "name_ko-KR",
+        "no": "name_nb-NO",
+        "pl": "name_pl-PL",
+        "pt": "name_pt-PT",
+        "ru": "name_ru-RU",
+        "es": "name_es-ES",
+        "sv": "name_sv-SE",
+        "th": "name_th-TH",
+        "tr": "name_tr-TR"
+    },
+    "lang_key": "name",
+    "light": "night",
+    "name": "TomTom Traffic Night",
+    "profiles": [
+        "mixed",
+        "online"
+    ],
+    "provider": "TomTom",
+    "style_url": "https://api.tomtom.com/style/1/style/*?map=2/basic_street-dark&poi=2/poi_dark&traffic_flow=2/flow_relative-dark&traffic_incidents=2/incidents_dark&key=#TOMTOM_KEY#",
+    "style_gui": {
+        "fg": "white",
+        "iconVariant": "white",
+        "maneuver": "#050505",
+        "position": "white",
+        "route": "#ffffff",
+        "routeOpacity": 0.5,
+        "itemFg": "white",
+        "itemBg": "#1b1f24"
+    },
+    "type": "traffic",
+    "vehicle": "car"
+}
