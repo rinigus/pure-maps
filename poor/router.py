@@ -129,6 +129,10 @@ class Router:
         used to specify a dictionary of router-specific parameters.
 
         """
+        minimum_locations = int(self.from_needed) + int(self.to_needed)
+        if len(locations) < minimum_locations:
+            return dict(error=True, message=_("Not enough locations for routing"))
+
         params = AttrDict(params)
         try:
             route = self._provider.route(locations=locations, params=params)
