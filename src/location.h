@@ -25,12 +25,12 @@ struct Location {
   bool destination{false};
   bool origin{false};
   bool final{false};
-  double distance_to_route;
+  double distance_to_route{0};
   double duration_on_route{0};
   double length_on_route{0};
   double length_on_route_m{0};
-  double latitude;
-  double longitude;
+  double latitude{0};
+  double longitude{0};
   QString name;
   S2Point point;
 
