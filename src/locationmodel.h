@@ -86,8 +86,8 @@ private:
   QVariantList m_locations_cached;
   Navigator *m_navigator;
 
-  bool m_hasDestination;
-  bool m_hasOrigin;
+  bool m_hasDestination{false};
+  bool m_hasOrigin{false};
   bool m_locations_cached_ready{false};
   bool    m_nextLocationDestination{false};
   QString m_nextLocationDist;
