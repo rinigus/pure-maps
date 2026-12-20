@@ -33,6 +33,57 @@ __all__ = ("Geocoder",)
 
 RE_GEO_URI = re.compile(r"\bgeo:(-?[\d.]+),(-?[\d.]+)\b", re.IGNORECASE)
 RE_LAT_LON = re.compile(r"^\s*(-?\d+(\.\d+)?)[^\w\-]+(-?\d+(\.\d+)?)\s*")
+# A DMS (degrees-minutes-seconds) coordinate pair, for example:
+# 60°10'08.4" N, 24°56'27.6" E
+# Minutes and seconds are optional, as are the hemisphere letters and
+# the comma between the pair. Both straight quotes (' and ") and the
+# Unicode primes (′ and ″) are accepted as minute/second marks.
+RE_DMS = re.compile(
+    r"^\s*"
+    r"(\d+(?:\.\d+)?)°(?:(\d+)['′](?:(\d+(?:\.\d+)?)[\"″])?)?\s*([NS])?"
+    r"\s*[,;]?\s*"
+    r"(\d+(?:\.\d+)?)°(?:(\d+)['′](?:(\d+(?:\.\d+)?)[\"″])?)?\s*([EW])?"
+    r"\s*$",
+    re.IGNORECASE,
+)
+
+
+def _dms_component_to_decimal(degrees, minutes, seconds, hemisphere):
+    """Convert one DMS component to decimal degrees, or None if invalid."""
+    degrees_value = float(degrees)
+    minutes_value = int(minutes) if minutes else 0
+    seconds_value = float(seconds) if seconds else 0.0
+    if minutes_value >= 60 or seconds_value >= 60:
+        return None
+    if degrees_value % 1 and (minutes_value or seconds_value):
+        # Fractional degrees combined with minutes/seconds, as in
+        # "12.5°34'", is not valid DMS notation.
+        return None
+    value = degrees_value + minutes_value / 60 + seconds_value / 3600
+    if hemisphere and hemisphere.upper() in ("S", "W"):
+        value = -value
+    return value
+
+
+def parse_dms_coordinates(query):
+    """
+    Parse a DMS coordinate pair into decimal degrees.
+
+    Return a ``(lat, lon)`` tuple, or None if `query` is not a valid
+    DMS pair such as ``60°10'08.4" N, 24°56'27.6" E``.
+    """
+    if not isinstance(query, str):
+        return None
+    match = RE_DMS.match(query)
+    if match is None:
+        return None
+    lat = _dms_component_to_decimal(*match.group(1, 2, 3, 4))
+    lon = _dms_component_to_decimal(*match.group(5, 6, 7, 8))
+    if lat is None or lon is None:
+        return None
+    if abs(lat) > 90 or abs(lon) > 180:
+        return None
+    return lat, lon
 
 
 class Geocoder:
@@ -75,6 +126,7 @@ class Geocoder:
             not callable(self._provider.autocomplete) or
             RE_GEO_URI.search(query) or
             RE_LAT_LON.search(query) or
+            parse_dms_coordinates(query) is not None or
             olc_isFull(query.strip())):
             return []
         try:
@@ -111,6 +163,20 @@ class Geocoder:
                 qx = float(match.group(2))
                 return [dict(title=_("Point from geo link"),
                              description=match.group(0),
+                             x=qx,
+                             y=qy,
+                             distance=self._format_distance(x, y, qx, qy),
+                             provider=self.id)]
+
+            # Parse coordinates if query is a DMS pair, for example
+            # 60°10'08.4" N, 24°56'27.6" E. This must be checked before
+            # RE_LAT_LON, which would match the leading degrees and
+            # minutes as a decimal pair.
+            dms = parse_dms_coordinates(query)
+            if dms is not None:
+                qy, qx = dms
+                return [dict(title=_("Point from coordinates"),
+                             description=query.strip(),
                              x=qx,
                              y=qy,
                              distance=self._format_distance(x, y, qx, qy),

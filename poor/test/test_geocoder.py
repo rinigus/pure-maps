@@ -16,6 +16,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import poor.test
+from poor.geocoder import parse_dms_coordinates
 
 
 class TestGeocoder(poor.test.TestCase):
@@ -65,3 +66,39 @@ class TestGeocoder(poor.test.TestCase):
         point = geocoder.geocode("-60.169 -24.941")
         assert point[0]["x"] == -24.941
         assert point[0]["y"] == -60.169
+
+    def test_geocode__dms(self):
+        geocoder = poor.Geocoder("default")
+        point = geocoder.geocode("60°10'08.4\" N, 24°56'27.6\" E")
+        assert abs(point[0]["x"] - 24.941) < 1e-9
+        assert abs(point[0]["y"] - 60.169) < 1e-9
+
+    def test_geocode__dms_south_west(self):
+        geocoder = poor.Geocoder("default")
+        point = geocoder.geocode("60°10'08.4\" S, 24°56'27.6\" W")
+        assert abs(point[0]["x"] + 24.941) < 1e-9
+        assert abs(point[0]["y"] + 60.169) < 1e-9
+
+    def test_geocode__dms_degrees_minutes(self):
+        geocoder = poor.Geocoder("default")
+        point = geocoder.geocode("60°10' N, 24°56' E")
+        assert abs(point[0]["x"] - (24 + 56 / 60)) < 1e-9
+        assert abs(point[0]["y"] - (60 + 10 / 60)) < 1e-9
+
+    def test_geocode__dms_unicode_primes(self):
+        geocoder = poor.Geocoder("default")
+        point = geocoder.geocode("60°10′08.4″N, 24°56′27.6″E")
+        assert abs(point[0]["x"] - 24.941) < 1e-9
+        assert abs(point[0]["y"] - 60.169) < 1e-9
+
+    def test_parse_dms_coordinates__invalid(self):
+        # Minutes and seconds must be below 60.
+        assert parse_dms_coordinates("60°75' N, 24°56' E") is None
+        assert parse_dms_coordinates("60°10'61\" N, 24°56' E") is None
+        # Fractional degrees cannot be combined with minutes/seconds.
+        assert parse_dms_coordinates("60.5°10' N, 24°56' E") is None
+        # A single component, plain text and decimal pairs are not DMS.
+        assert parse_dms_coordinates("60°10'08.4\" N") is None
+        assert parse_dms_coordinates("Helsinki") is None
+        assert parse_dms_coordinates("60.169,24.941") is None
+        assert parse_dms_coordinates(None) is None
