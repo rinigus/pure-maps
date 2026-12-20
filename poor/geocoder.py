@@ -32,7 +32,7 @@ from poor.openlocationcode.openlocationcode import isFull as olc_isFull, decode 
 __all__ = ("Geocoder",)
 
 RE_GEO_URI = re.compile(r"\bgeo:(-?[\d.]+),(-?[\d.]+)\b", re.IGNORECASE)
-RE_LAT_LON = re.compile(r"^\s*(-?\d+(\.\d+)?)[^\w\-]+(-?\d+(\.\d+)?)\s*")
+RE_LAT_LON = re.compile(r"\s*(-?\d+(\.\d+)?)(?:\s*,\s*|\s+)(-?\d+(\.\d+)?)\s*")
 # A DMS (degrees-minutes-seconds) coordinate pair, for example:
 # 60°10'08.4" N, 24°56'27.6" E
 # Minutes and seconds are optional, as are the hemisphere letters and
@@ -125,7 +125,7 @@ class Geocoder:
         if (not hasattr(self._provider, "autocomplete") or
             not callable(self._provider.autocomplete) or
             RE_GEO_URI.search(query) or
-            RE_LAT_LON.search(query) or
+            RE_LAT_LON.fullmatch(query) or
             parse_dms_coordinates(query) is not None or
             olc_isFull(query.strip())):
             return []
@@ -170,8 +170,7 @@ class Geocoder:
 
             # Parse coordinates if query is a DMS pair, for example
             # 60°10'08.4" N, 24°56'27.6" E. This must be checked before
-            # RE_LAT_LON, which would match the leading degrees and
-            # minutes as a decimal pair.
+            # RE_LAT_LON.
             dms = parse_dms_coordinates(query)
             if dms is not None:
                 qy, qx = dms
@@ -183,7 +182,7 @@ class Geocoder:
                              provider=self.id)]
 
             # Parse coordinates if query is "LAT,LON".
-            match = RE_LAT_LON.search(query)
+            match = RE_LAT_LON.fullmatch(query)
             if match is not None:
                 qy = float(match.group(1))
                 qx = float(match.group(3))
