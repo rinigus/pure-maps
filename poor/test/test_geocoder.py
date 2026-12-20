@@ -19,6 +19,20 @@ import poor.test
 from poor.geocoder import parse_dms_coordinates
 
 
+class RecordingGeocoderProvider:
+
+    def __init__(self):
+        self.queries = []
+
+    def geocode(self, query, **kwargs):
+        self.queries.append(query)
+        return []
+
+    def autocomplete(self, query, **kwargs):
+        self.queries.append(query)
+        return []
+
+
 class TestGeocoder(poor.test.TestCase):
 
     def test___new____no(self):
@@ -66,6 +80,42 @@ class TestGeocoder(poor.test.TestCase):
         point = geocoder.geocode("-60.169 -24.941")
         assert point[0]["x"] == -24.941
         assert point[0]["y"] == -60.169
+
+    def test_geocode__lat_lon_separators(self):
+        geocoder = poor.Geocoder("default")
+        for query in ("60.169, 24.941", " 60.169 , 24.941 ",
+                      "60.169   24.941", "-60.169 , -24.941"):
+            point = geocoder.geocode(query)
+            sign = -1 if query.startswith("-") else 1
+            assert point[0]["x"] == sign * 24.941
+            assert point[0]["y"] == sign * 60.169
+
+    def test_geocode__invalid_coordinates_use_provider(self):
+        geocoder = object.__new__(poor.Geocoder)
+        geocoder._provider = RecordingGeocoderProvider()
+        queries = ("60°75' N, 24°56' E",
+                   "60°10'61\" N, 24°56' E",
+                   "91°10' N, 24°56' E",
+                   "60.169;24.941", "60.169/24.941",
+                   "60.169,,24.941", "60.169,24.941 extra",
+                   "60 10' N, 24°56' E")
+        for query in queries:
+            assert geocoder.geocode(query) == []
+        assert geocoder._provider.queries == list(queries)
+
+    def test_autocomplete__coordinate_recognition(self):
+        geocoder = object.__new__(poor.Geocoder)
+        geocoder._provider = RecordingGeocoderProvider()
+        for query in ("60.169,24.941", "60.169 , 24.941",
+                      "-60.169 -24.941",
+                      "60°10'08.4\" N, 24°56'27.6\" E"):
+            assert geocoder.autocomplete(query) == []
+        assert geocoder._provider.queries == []
+        queries = ("60.169;24.941", "60.169,24.941 extra",
+                   "60°75' N, 24°56' E")
+        for query in queries:
+            assert geocoder.autocomplete(query) == []
+        assert geocoder._provider.queries == list(queries)
 
     def test_geocode__dms(self):
         geocoder = poor.Geocoder("default")
