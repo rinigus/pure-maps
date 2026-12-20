@@ -43,5 +43,8 @@
     ],
     "provider": "TomTom",
     "style_url": "https://api.tomtom.com/style/1/style/*?map=2/basic_street-satellite&poi=2/poi_dynamic-satellite&key=#TOMTOM_KEY#",
+    "style_gui": {
+        "mapFont": "Noto-Regular"
+    },
     "type": "hybrid"
 }

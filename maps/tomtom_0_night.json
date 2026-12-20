@@ -47,6 +47,7 @@
         "fg": "white",
         "iconVariant": "white",
         "maneuver": "#050505",
+        "mapFont": "Noto-Regular",
         "position": "white",
         "route": "#ffffff",
         "routeOpacity": 0.5,
