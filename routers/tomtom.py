@@ -29,12 +29,20 @@ from poor.i18n import _
 from poor.i18n import __
 from poor.util import format_distance
 
+# Languages of the guidance instructions, preferred locale of each language
+# first. Instructions in other languages are given in English.
+LANGUAGES = ["af-ZA", "ar", "bg-BG", "cs-CZ", "da-DK", "de-DE", "el-GR",
+             "en-GB", "en-US", "es-ES", "es-MX", "fi-FI", "fr-FR", "hu-HU",
+             "id-ID", "it-IT", "ko-KR", "lt-LT", "ms-MY", "nb-NO", "nl-NL",
+             "pl-PL", "pt-PT", "pt-BR", "ru-RU", "sk-SK", "sl-SI", "sv-SE",
+             "th-TH", "tr-TR", "zh-TW"]
+
 CONF_DEFAULTS = {
     "avoid_dirt": 0,
     "avoid_ferry": 0,
     "avoid_highway": 0,
     "avoid_toll": 0,
-    "language": poor.util.get_default_locale("en_GB").replace("_", "-"),
+    "language": poor.util.get_supported_locale(LANGUAGES, "en-GB"),
     "shorter": 0,
     "traffic": 1,
     "type": "car",
@@ -115,7 +123,7 @@ def route(locations, params):
     motorized = travel_mode in ("car", "motorcycle")
     traffic = "true" if (conf.traffic and motorized) else "false"
     route_type = "shortest" if conf.shorter else "fastest"
-    lang = conf.language
+    lang = poor.util.get_supported_locale(LANGUAGES, "en-GB", conf.language)
     points = ":".join("{:.6f},{:.6f}".format(*p) for p in loc)
     url = URL.format(points=urllib.parse.quote(points, safe=",:"),
                      key="{key}",

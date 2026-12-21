@@ -33,8 +33,19 @@ URL_REVERSE = ("https://api.tomtom.com/search/2/reverseGeocode/{lat:.6f},{lon:.6
 cache = {}
 
 
+# Languages of the Search API, preferred locale of each language first.
+# Requests in other languages are refused, so the system locale is
+# matched against this list.
+LANGUAGES = ["af-ZA", "ar", "bg-BG", "ca-ES", "cs-CZ", "da-DK", "de-DE",
+             "el-GR", "en-GB", "en-US", "en-AU", "en-NZ", "es-ES", "es-419",
+             "et-EE", "eu-ES", "fi-FI", "fr-FR", "fr-CA", "gl-ES", "he-IL",
+             "hr-HR", "hu-HU", "id-ID", "it-IT", "kk-KZ", "ko-KR", "lt-LT",
+             "lv-LV", "ms-MY", "nb-NO", "nl-NL", "nl-BE", "pl-PL", "pt-PT",
+             "pt-BR", "ro-RO", "ru-RU", "sk-SK", "sl-SI", "sr-RS", "sv-SE",
+             "th-TH", "tr-TR", "uk-UA", "vi-VN", "zh-CN", "zh-TW"]
+
 def get_lang():
-    return poor.util.get_default_locale("en_GB").replace("_", "-")
+    return poor.util.get_supported_locale(LANGUAGES, "en-GB")
 
 def fetch(url):
     """Fetch `url`, holding a {key} placeholder, with caching."""

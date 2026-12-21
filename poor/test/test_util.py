@@ -89,6 +89,28 @@ class TestModule(poor.test.TestCase):
         assert poor.util.format_distance_metric(123, 2) == "120 m"
         assert poor.util.format_distance_metric(1234, 1) == "1 km"
 
+    def test_get_supported_locale(self):
+        supported = ["en-GB", "en-US", "fr-FR", "fr-CA", "nb-NO", "pt-PT", "pt-BR", "zh-CN", "zh-TW"]
+        f = lambda code: poor.util.get_supported_locale(supported, "en-GB", code)
+        assert f("fr_CA") == "fr-CA"
+        assert f("fr-ca") == "fr-CA"
+        assert f("fr_BE.UTF-8") == "fr-FR"
+        assert f("fr") == "fr-FR"
+        assert f("en_US") == "en-US"
+        assert f("en_IE") == "en-GB"
+        assert f("pt_BR") == "pt-BR"
+        assert f("pt") == "pt-PT"
+        assert f("no_NO") == "nb-NO"
+        assert f("nn_NO") == "nb-NO"
+        assert f("zh_HK") == "zh-TW"
+        assert f("zh_SG") == "zh-CN"
+        assert poor.util.get_supported_locale(["zh-TW"], "en-GB", "zh_CN") == "zh-TW"
+        assert f("sr_RS@latin") == "en-GB"
+        assert f("ja_JP") == "en-GB"
+        assert f("C") == "en-GB"
+        assert f("POSIX") == "en-GB"
+        assert f("") == "en-GB"
+
     def test_requirement_found(self):
         assert poor.util.requirement_found("sh")
         assert poor.util.requirement_found("/bin/sh")

@@ -45,6 +45,47 @@ FormLayoutPL {
         }
     }
 
+    LanguageSelector {
+        id: langComboBox
+        key: app.conf.get("routers.tomtom.language")
+        // languages of the guidance instructions, see LANGUAGES in tomtom.py
+        languages: [
+            { "key": "af-ZA", "name": app.tr("Afrikaans") },
+            { "key": "ar", "name": app.tr("Arabic") },
+            { "key": "bg-BG", "name": app.tr("Bulgarian (Bulgaria)") },
+            { "key": "cs-CZ", "name": app.tr("Czech (Czechia)") },
+            { "key": "da-DK", "name": app.tr("Danish (Denmark)") },
+            { "key": "de-DE", "name": app.tr("German (Germany)") },
+            { "key": "el-GR", "name": app.tr("Greek (Greece)") },
+            { "key": "en-GB", "name": app.tr("English (United Kingdom)") },
+            { "key": "en-US", "name": app.tr("English (United States)") },
+            { "key": "es-ES", "name": app.tr("Spanish (Spain)") },
+            { "key": "es-MX", "name": app.tr("Spanish (Mexico)") },
+            { "key": "fi-FI", "name": app.tr("Finnish (Finland)") },
+            { "key": "fr-FR", "name": app.tr("French (France)") },
+            { "key": "hu-HU", "name": app.tr("Hungarian (Hungary)") },
+            { "key": "id-ID", "name": app.tr("Indonesian (Indonesia)") },
+            { "key": "it-IT", "name": app.tr("Italian (Italy)") },
+            { "key": "ko-KR", "name": app.tr("Korean (South Korea)") },
+            { "key": "lt-LT", "name": app.tr("Lithuanian") },
+            { "key": "ms-MY", "name": app.tr("Malay (Malaysia)") },
+            { "key": "nb-NO", "name": app.tr("Norwegian Bokmål (Norway)") },
+            { "key": "nl-NL", "name": app.tr("Dutch (Netherlands)") },
+            { "key": "pl-PL", "name": app.tr("Polish (Poland)") },
+            { "key": "pt-BR", "name": app.tr("Portuguese (Brazil)") },
+            { "key": "pt-PT", "name": app.tr("Portuguese (Portugal)") },
+            { "key": "ru-RU", "name": app.tr("Russian (Russia)") },
+            { "key": "sk-SK", "name": app.tr("Slovak (Slovakia)") },
+            { "key": "sl-SI", "name": app.tr("Slovenian (Slovenia)") },
+            { "key": "sv-SE", "name": app.tr("Swedish (Sweden)") },
+            { "key": "th-TH", "name": app.tr("Thai (Thailand)") },
+            { "key": "tr-TR", "name": app.tr("Turkish (Turkey)") },
+            { "key": "zh-TW", "name": app.tr("Chinese (Taiwan)") }
+        ]
+        visible: full
+        onKeyChanged: app.conf.set("routers.tomtom.language", key)
+    }
+
     TextSwitchPL {
         anchors.left: parent.left
         anchors.right: parent.right

@@ -324,6 +324,37 @@ def get_default_locale(fallback="en_US"):
     """Return the system default locale code or `fallback`."""
     return (locale.getdefaultlocale()[0] or fallback)[:5]
 
+def get_supported_locale(supported, fallback, code=None):
+    """Return the locale in `supported` best matching `code` or `fallback`.
+
+    `supported` lists locales such as "fr-FR", preferred locale of each
+    language first. `code` defaults to the system locale and can be given
+    as "fr_BE", "fr-BE" or "fr_BE.UTF-8". The exact locale is returned
+    if supported, otherwise the first supported locale of the same
+    language, otherwise `fallback`. Locales such as "C" give `fallback`.
+    """
+    if code is None: code = locale.getdefaultlocale()[0]
+    if not code: return fallback
+    code = code.split(".")[0].split("@")[0].replace("_", "-").lower()
+    for s in supported:
+        if s.lower() == code: return s
+    def language(c):
+        parts = c.lower().split("-")
+        # Norwegian is given as "no", "nb" or "nn"
+        if parts[0] in ("nb", "nn", "no"): return "nb"
+        # Chinese: tell traditional from simplified script
+        if parts[0] == "zh":
+            return "zh-hant" if set(parts[1:]) & {"hant", "tw", "hk", "mo"} else "zh-hans"
+        return parts[0]
+    lang = language(code)
+    for s in supported:
+        if language(s) == lang: return s
+    # same language with another script, such as Chinese
+    lang = lang.split("-")[0]
+    for s in supported:
+        if language(s).split("-")[0] == lang: return s
+    return fallback
+
 def get_geocoders():
     """Return a list of dictionaries of geocoder attributes."""
     return _get_providers("geocoders",
