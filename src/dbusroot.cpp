@@ -14,29 +14,25 @@
 
 #include <QDebug>
 
-DBusRoot::DBusRoot(QObject *parent) : QObject(parent)
-{
-}
+DBusRoot::DBusRoot(QObject *parent)
+  : QObject(parent) {}
 
 // DBus activation
-void DBusRoot::Activate(QMap<QString, QVariant> /*platform_data*/)
-{
+void DBusRoot::Activate(QMap<QString, QVariant> /*platform_data*/) {
   qDebug() << "DBus Activate called";
 }
 
-void DBusRoot::Open(QStringList /*uris*/, QMap<QString, QVariant> /*platform_data*/)
-{
+void DBusRoot::Open(QStringList /*uris*/, QMap<QString, QVariant> /*platform_data*/) {
   qDebug() << "DBus Open called";
 }
 
-void DBusRoot::ActivateAction(QString /*action_name*/, QVariantList /*parameter*/, QMap<QString, QVariant> /*platform_data*/)
-{
+void DBusRoot::ActivateAction(QString /*action_name*/, QVariantList /*parameter*/,
+                              QMap<QString, QVariant> /*platform_data*/) {
   qDebug() << "DBus ActivateAction called";
 }
 
 // Command line options forwarded from other instances
-bool DBusRoot::CommandLine(QStringList arguments)
-{
+bool DBusRoot::CommandLine(QStringList arguments) {
   qDebug() << "Command line options received from secondary instance: " << arguments;
 
   if (CmdLineParser::instance()->parse(arguments))
@@ -45,12 +41,8 @@ bool DBusRoot::CommandLine(QStringList arguments)
   return true;
 }
 
-void DBusRoot::Search(QString search_string)
-{
-  Commander::instance()->search(search_string);
-}
+void DBusRoot::Search(QString search_string) { Commander::instance()->search(search_string); }
 
-void DBusRoot::ShowPoi(QString title, double latitude, double longitude)
-{
+void DBusRoot::ShowPoi(QString title, double latitude, double longitude) {
   Commander::instance()->showPoi(title, latitude, longitude);
 }

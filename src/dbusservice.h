@@ -8,8 +8,7 @@
 
 // DBus service manager - registration of objects
 // and initialization of the service
-class DBusService : public QObject
-{
+class DBusService : public QObject {
   Q_OBJECT
 public:
   explicit DBusService(QObject *parent = nullptr);
@@ -18,16 +17,16 @@ public:
   void registerNavigator(QObject *navigator);
 
 public:
-  static DBusService* instance();
+  static DBusService *instance();
 
 private:
   void checkIfReady();
 
 private:
-  enum Objects {Root, Navigator};
+  enum Objects { Root, Navigator };
 
   const QSet<Objects> c_expected;
-  QSet<Objects> m_objects;
+  QSet<Objects>       m_objects;
 
   static DBusService *s_instance;
 };

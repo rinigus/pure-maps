@@ -5,8 +5,7 @@
 #include <QObject>
 #include <QStringList>
 
-class CmdLineParser : public QObject
-{
+class CmdLineParser : public QObject {
   Q_OBJECT
 
 public:
@@ -18,11 +17,11 @@ public:
   Q_INVOKABLE void process();
 
 public:
-  static CmdLineParser* instance();
+  static CmdLineParser *instance();
 
 private:
-  QCommandLineParser m_parser;
-  static CmdLineParser* s_instance;
+  QCommandLineParser    m_parser;
+  static CmdLineParser *s_instance;
 };
 
 #endif // CMDLINEPARSER_H

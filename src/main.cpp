@@ -24,12 +24,12 @@
 #include <QDBusReply>
 #include <QIcon>
 #include <QLoggingCategory>
-#include <QStringList>
-#include <QScopedPointer>
-#include <QTranslator>
-#include <QUrl>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QScopedPointer>
+#include <QStringList>
+#include <QTranslator>
+#include <QUrl>
 #ifdef IS_QTCONTROLS_QT
 #include <QQuickStyle>
 #endif
@@ -50,9 +50,7 @@
 #include "screensaverinhibitor.h"
 #include "util.h"
 
-
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
   // Set environment variables
   {
 #ifdef IS_SAILFISH_OS
@@ -77,7 +75,7 @@ int main(int argc, char *argv[])
   QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
 #endif
 #ifdef IS_QTCONTROLS_QT
-  QScopedPointer<QApplication> app(new QApplication(argc,argv));
+  QScopedPointer<QApplication> app(new QApplication(argc, argv));
 #endif
 
   app->setApplicationName(APP_NAME);
@@ -95,16 +93,16 @@ int main(int argc, char *argv[])
 #endif
 
   // add translations
-  QString transpath;
+  QString     transpath;
   QTranslator translator;
   std::cout << "Current locale: " << QLocale().name().toStdString() << "\n";
-  if (translator.load(QLocale(), APP_NAME, QLatin1String("-"),
-                      QStringLiteral(DEFAULT_DATA_PREFIX "translations")))
-    {
-      std::cout << "Loaded translation\n";
-      app->installTranslator(&translator);
-    }
-  else
+  if (translator.load(QLocale(),
+                      APP_NAME,
+                      QLatin1String("-"),
+                      QStringLiteral(DEFAULT_DATA_PREFIX "translations"))) {
+    std::cout << "Loaded translation\n";
+    app->installTranslator(&translator);
+  } else
     std::cout << "Translation not found\n";
 
   // command line
@@ -116,15 +114,13 @@ int main(int argc, char *argv[])
   // forward cmd line arguments if it does
   {
     QDBusInterface iface(DBUS_SERVICE, DBUS_PATH_ROOT, DBUS_INTERFACE_ROOT);
-    if (iface.isValid())
-      {
-        QDBusReply<bool> r = iface.call("CommandLine", app->arguments());
-        if (r.isValid() && r.value())
-          {
-            std::cout << "Command line arguments forwarded to running instance. Closing\n";
-            return 0;
-          }
+    if (iface.isValid()) {
+      QDBusReply<bool> r = iface.call("CommandLine", app->arguments());
+      if (r.isValid() && r.value()) {
+        std::cout << "Command line arguments forwarded to running instance. Closing\n";
+        return 0;
       }
+    }
   }
 
   // looks like it is the first instance, setup DBus service
@@ -133,11 +129,10 @@ int main(int argc, char *argv[])
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 11, 0))
   // add fallback icon path
   QString icons_extra_path(QStringLiteral(DEFAULT_DATA_PREFIX "pm/icons/fallback"));
-  if (QFileInfo::exists(icons_extra_path))
-    {
-      std::cout << "Fallback icons at " << icons_extra_path.toStdString() << "\n";
-      QIcon::setFallbackSearchPaths(QIcon::fallbackSearchPaths() << icons_extra_path);
-    }
+  if (QFileInfo::exists(icons_extra_path)) {
+    std::cout << "Fallback icons at " << icons_extra_path.toStdString() << "\n";
+    QIcon::setFallbackSearchPaths(QIcon::fallbackSearchPaths() << icons_extra_path);
+  }
 #endif
 
   // Audio setup based on https://github.com/qt/qtmultimedia/commit/1c5ea95
@@ -159,14 +154,13 @@ int main(int argc, char *argv[])
 #endif
 #ifdef IS_QTCONTROLS_QT
   QQmlApplicationEngine engine;
-  QQmlContext *rootContext = engine.rootContext();
+  QQmlContext          *rootContext = engine.rootContext();
 #endif
 
-  if (!rootContext)
-    {
-      std::cerr << "Failed to initialize QML context\n";
-      return -2;
-    }
+  if (!rootContext) {
+    std::cerr << "Failed to initialize QML context\n";
+    return -2;
+  }
 
 #ifdef QML_IMPORT_PATH
   rootContext->engine()->addImportPath(QML_IMPORT_PATH);
@@ -180,7 +174,7 @@ int main(int argc, char *argv[])
 #else
                                   0
 #endif
-                                  );
+  );
   rootContext->setContextProperty("defaultFontProvider", DEFAULT_FONTPROVIDER);
   rootContext->setContextProperty("dataDirectory", DATA_DIR);
 
@@ -190,7 +184,7 @@ int main(int argc, char *argv[])
 #else
                                   5
 #endif
-                                  );
+  );
 
   // ////////////////////////////
   // register QML types
@@ -204,31 +198,30 @@ int main(int argc, char *argv[])
   qmlRegisterType<ManeuverModel>("org.puremaps", 1, 0, "ManeuverList");
   qmlRegisterType<PositionSource>("org.puremaps", 1, 0, "PositionSource");
 
-  qmlRegisterSingletonType<CmdLineParser>("org.puremaps", 1, 0, "CmdLineParser", [](QQmlEngine *, QJSEngine *) -> QObject * {
-      return static_cast<QObject *>(CmdLineParser::instance());
-  });
-  qmlRegisterSingletonType<Commander>("org.puremaps", 1, 0, "Commander", [](QQmlEngine *, QJSEngine *) -> QObject * {
-      return static_cast<QObject *>(Commander::instance());
-  });
-
+  qmlRegisterSingletonType<CmdLineParser>(
+      "org.puremaps", 1, 0, "CmdLineParser", [](QQmlEngine *, QJSEngine *) -> QObject * {
+        return static_cast<QObject *>(CmdLineParser::instance());
+      });
+  qmlRegisterSingletonType<Commander>(
+      "org.puremaps", 1, 0, "Commander", [](QQmlEngine *, QJSEngine *) -> QObject * {
+        return static_cast<QObject *>(Commander::instance());
+      });
 
 #ifdef IS_SAILFISH_OS
-  if (v)
-    {
-      v->engine()->addImportPath(DEFAULT_DATA_PREFIX);
-      v->setSource(SailfishApp::pathTo("pm/Main.qml"));
-      v->show();
-    }
+  if (v) {
+    v->engine()->addImportPath(DEFAULT_DATA_PREFIX);
+    v->setSource(SailfishApp::pathTo("pm/Main.qml"));
+    v->show();
+  }
 #endif
 #ifdef IS_QTCONTROLS_QT
   engine.addImportPath(DEFAULT_DATA_PREFIX);
   engine.load(QUrl::fromLocalFile(QStringLiteral(DEFAULT_DATA_PREFIX "pm/Main.qml")));
 
-  if (engine.rootObjects().isEmpty())
-    {
-      std::cerr << "Error loading QML\n";
-      return -3;
-    }
+  if (engine.rootObjects().isEmpty()) {
+    std::cerr << "Error loading QML\n";
+    return -3;
+  }
 #endif
 
   return app->exec();

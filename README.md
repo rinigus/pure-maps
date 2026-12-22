@@ -243,6 +243,17 @@ Its possible that some of the implemented code does not fully comply
 with the outlined order. Then it should be fixed eventually.
 
 
+### C++
+
+C++ code is formatted using clang-format and `.clang-format`. From the
+source root, run `tools/format-cpp` to format or `tools/format-cpp --check`
+to check the formatting. The script excludes `src/geoclue2`, `thirdparty`,
+and `attic`.
+
+VSCode and Qt Creator can use `.clang-format` as well. Make sure that the
+editor uses the same version of clang-format as `tools/format-cpp`.
+
+
 ### QML
 
 To simplify development, there are few simple rules regarding QML file

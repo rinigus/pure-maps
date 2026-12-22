@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# fix major version used for formatting
+CLANG_VERSION=23
+
+case "$#:${1:-}" in
+  0:) args=(-i) ;;
+  1:--check) args=(--dry-run --Werror) ;;
+  *) echo "Usage: tools/format-cpp [--check]" >&2; exit 1 ;;
+esac
+
+CLANG_FORMAT=${CLANG_FORMAT:-$(command -v "clang-format-$CLANG_VERSION" || command -v clang-format || true)}
+if [[ -z $CLANG_FORMAT ]]; then
+  echo "clang-format $CLANG_VERSION not found" >&2
+  exit 1
+fi
+
+version=$("$CLANG_FORMAT" --version)
+if [[ ! $version =~ clang-format\ version\ ${CLANG_VERSION}\. ]]; then
+  echo "Expected clang-format major version $CLANG_VERSION, got: $version" >&2
+  exit 1
+fi
+
+echo "Format using clang $version"
+
+git ls-files -z -- '*.cpp' '*.h' '*.hpp' ':!:src/geoclue2/**' ':!:thirdparty/**' ':!:attic/**' |
+  xargs -0 -r "$CLANG_FORMAT" "${args[@]}"

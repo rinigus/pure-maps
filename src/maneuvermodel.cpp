@@ -1,42 +1,33 @@
 #include "maneuvermodel.h"
 
-ManeuverModel::ManeuverModel()
-{
-}
+ManeuverModel::ManeuverModel() {}
 
-void ManeuverModel::clear()
-{
+void ManeuverModel::clear() {
   beginResetModel();
   m_maneuvers = nullptr;
   endResetModel();
 }
 
-void ManeuverModel::setManeuvers(const std::vector<Maneuver> &maneuvers)
-{
+void ManeuverModel::setManeuvers(const std::vector<Maneuver> &maneuvers) {
   beginResetModel();
   m_maneuvers = &maneuvers;
   endResetModel();
 }
 
-QHash<int, QByteArray> ManeuverModel::roleNames() const
-{
-  return {
-      { RoleNames::CoordinateRole, QByteArrayLiteral("coordinate") },
-      { RoleNames::DurationRole, QByteArrayLiteral("duration") },
-      { RoleNames::IconRole, QByteArrayLiteral("icon") },
-      { RoleNames::NameRole, QByteArrayLiteral("name") },
-      { RoleNames::LengthRole, QByteArrayLiteral("length") },
-      { RoleNames::NarrativeRole, QByteArrayLiteral("narrative") },
-      { RoleNames::ArriveRole, QByteArrayLiteral("arrive") },
-      { RoleNames::DepartRole, QByteArrayLiteral("depart") },
-      { RoleNames::SignRole, QByteArrayLiteral("sign") }
-    };
+QHash<int, QByteArray> ManeuverModel::roleNames() const {
+  return { { RoleNames::CoordinateRole, QByteArrayLiteral("coordinate") },
+           { RoleNames::DurationRole, QByteArrayLiteral("duration") },
+           { RoleNames::IconRole, QByteArrayLiteral("icon") },
+           { RoleNames::NameRole, QByteArrayLiteral("name") },
+           { RoleNames::LengthRole, QByteArrayLiteral("length") },
+           { RoleNames::NarrativeRole, QByteArrayLiteral("narrative") },
+           { RoleNames::ArriveRole, QByteArrayLiteral("arrive") },
+           { RoleNames::DepartRole, QByteArrayLiteral("depart") },
+           { RoleNames::SignRole, QByteArrayLiteral("sign") } };
 }
 
-QVariant ManeuverModel::data(const QModelIndex &index, int role) const
-{
-  if (!index.isValid() || index.row() < 0 ||
-      !m_maneuvers ||
+QVariant ManeuverModel::data(const QModelIndex &index, int role) const {
+  if (!index.isValid() || index.row() < 0 || !m_maneuvers ||
       (size_t)index.row() >= m_maneuvers->size())
     return {};
 
@@ -60,32 +51,31 @@ QVariant ManeuverModel::data(const QModelIndex &index, int role) const
       return mc.instDepart;
     case RoleNames::SignRole:
       return mc.sign;
-    }
+  }
 
   return {};
 }
 
-int ManeuverModel::rowCount(const QModelIndex &parent) const
-{
+int ManeuverModel::rowCount(const QModelIndex &parent) const {
   return parent.isValid() || !m_maneuvers ? 0 : m_maneuvers->size();
 }
 
-QVariantList ManeuverModel::coordinates() const
-{
+QVariantList ManeuverModel::coordinates() const {
   QVariantList cl;
-  if (!m_maneuvers) return cl;
+  if (!m_maneuvers)
+    return cl;
   cl.reserve(m_maneuvers->size());
-  for (auto &m: *m_maneuvers)
+  for (auto &m : *m_maneuvers)
     cl.push_back(QVariant::fromValue(m.coordinate));
   return cl;
 }
 
-QStringList ManeuverModel::names() const
-{
+QStringList ManeuverModel::names() const {
   QStringList nl;
-  if (!m_maneuvers) return nl;
+  if (!m_maneuvers)
+    return nl;
   nl.reserve(m_maneuvers->size());
-  for (auto &m: *m_maneuvers)
+  for (auto &m : *m_maneuvers)
     nl.push_back(m.name);
   return nl;
 }

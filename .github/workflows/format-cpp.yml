@@ -1,0 +1,24 @@
+name: C++ formatting
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check C++ formatting
+        run: |
+          pipx install clang-format==23.1.8
+          tools/format-cpp --check

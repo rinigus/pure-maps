@@ -1,0 +1,13 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+IndentCaseLabels: true
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AlignFunctionDeclarations: true
+ColumnLimit: 100
+PackArguments:
+  BinPack: OnePerLine
+Cpp11BracedListStyle: Block
+PackConstructorInitializers: Never
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerIndentWidth: 2

@@ -3,8 +3,7 @@
 
 #include <QString>
 
-struct Prompt
-{
+struct Prompt {
 public:
   Prompt();
 
@@ -12,13 +11,13 @@ public:
   double length() const;
 
 public:
-  double dist_m;
-  double time;
-  double speed_m;
+  double  dist_m;
+  double  time;
+  double  speed_m;
   QString text;
-  int importance;
-  bool flagged{false};
-  bool requested{false};
+  int     importance;
+  bool    flagged{ false };
+  bool    requested{ false };
 };
 
 #endif // PROMPT_H

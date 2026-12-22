@@ -32,26 +32,28 @@
 
 #include <QClipboard>
 #include <QString>
-class Clipboard : public QQuickItem
-{
-    Q_OBJECT
-    Q_PROPERTY(QString text READ text WRITE setText NOTIFY changed)
-    Q_PROPERTY(QClipboard::Mode mode READ mode WRITE setMode NOTIFY modeChanged)  // defaults to clipboard // maybe should be treated as ints and converted in the setMode function...
-public:
-    Clipboard(QQuickItem *parent=nullptr);
-    QString text() const;
-    void setText(const QString& data);
-    /*todo image and stuff*/
-    /// The clipboard mode to work on
-    void setMode(QClipboard::Mode mode);
-    QClipboard::Mode mode() const;
+class Clipboard : public QQuickItem {
+  Q_OBJECT
+  Q_PROPERTY(QString text READ text WRITE setText NOTIFY changed)
+  Q_PROPERTY(QClipboard::Mode mode READ mode WRITE setMode NOTIFY modeChanged)
 
-    Q_INVOKABLE void clear();
+public:
+  Clipboard(QQuickItem *parent = nullptr);
+  QString text() const;
+  void    setText(const QString &data);
+
+  /// The clipboard mode to work on
+  void             setMode(QClipboard::Mode mode);
+  QClipboard::Mode mode() const;
+
+  Q_INVOKABLE void clear();
+
 Q_SIGNALS:
-    void changed();
-    void modeChanged();
+  void changed();
+  void modeChanged();
+
 private:
-    QClipboard::Mode m_mode;
+  QClipboard::Mode m_mode;
 };
 
 #endif // of INTERNAL_CLIPBOARD

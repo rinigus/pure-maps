@@ -11,13 +11,10 @@
 
 Commander *Commander::s_instance = nullptr;
 
-Commander::Commander()
-{
+Commander::Commander() {}
 
-}
-
-Commander* Commander::instance()
-{
-  if (!s_instance) s_instance = new Commander();
+Commander *Commander::instance() {
+  if (!s_instance)
+    s_instance = new Commander();
   return s_instance;
 }

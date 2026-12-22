@@ -27,43 +27,30 @@
 #include "clipboard.h"
 #include <QGuiApplication>
 
-Clipboard::Clipboard(QQuickItem *parent):
-  QQuickItem(parent),
-  m_mode(QClipboard::Clipboard)
-{
-  connect(QGuiApplication::clipboard(), &QClipboard::changed, this, [this](QClipboard::Mode mode)
-  {
+Clipboard::Clipboard(QQuickItem *parent)
+  : QQuickItem(parent),
+    m_mode(QClipboard::Clipboard) {
+  connect(QGuiApplication::clipboard(), &QClipboard::changed, this, [this](QClipboard::Mode mode) {
     if (mode == this->m_mode)
       emit this->changed();
   });
 }
 
-void Clipboard::clear()
-{
-  QGuiApplication::clipboard()->clear(m_mode);
-}
+void Clipboard::clear() { QGuiApplication::clipboard()->clear(m_mode); }
 
-QClipboard::Mode Clipboard::mode() const
-{
-  return m_mode;
-}
+QClipboard::Mode Clipboard::mode() const { return m_mode; }
 
-void Clipboard::setMode(QClipboard::Mode mode)
-{
+void Clipboard::setMode(QClipboard::Mode mode) {
   if (m_mode == mode)
     return;
-  m_mode = mode ;
+  m_mode = mode;
   emit modeChanged();
 }
 
-void Clipboard::setText(const QString& data)
-{
+void Clipboard::setText(const QString &data) {
   QGuiApplication::clipboard()->setText(data, m_mode);
 }
 
-QString Clipboard::text() const
-{
-  return QGuiApplication::clipboard()->text(m_mode);
-}
+QString Clipboard::text() const { return QGuiApplication::clipboard()->text(m_mode); }
 
 #endif

@@ -13,8 +13,7 @@
 #include <QObject>
 #include <QString>
 
-class Commander: public QObject
-{
+class Commander : public QObject {
   Q_OBJECT
 
 public:
@@ -25,10 +24,9 @@ signals:
   void showPoi(QString title, double latitude, double longitude);
 
 public:
-  static Commander* instance();
+  static Commander *instance();
 
 private:
-
   static Commander *s_instance;
 };
 
