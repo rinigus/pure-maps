@@ -8,15 +8,16 @@
 # rinigus github, 2021
 # Gustavo Martins <gustavo737@gmail.com>, 2023
 # Alexandre Fernandes Junior <alejr.dev@gmail.com>, 2024
+# cactuar_85, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-25 11:45+0200\n"
+"POT-Creation-Date: 2026-12-22 23:14+0200\n"
 "PO-Revision-Date: 2018-08-22 13:49+0000\n"
-"Last-Translator: Alexandre Fernandes Junior <alejr.dev@gmail.com>, 2024\n"
+"Last-Translator: cactuar_85, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/rinigus/teams/89597/pt_BR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -40,20 +41,20 @@ msgstr "Aberto: {}"
 msgid "Opening hours:"
 msgstr "Aberto:"
 
-#: poor/geocoder.py:112
+#: poor/geocoder.py:164
 msgid "Point from geo link"
 msgstr "Ponto do geo link"
 
-#: poor/geocoder.py:124
+#: poor/geocoder.py:177 poor/geocoder.py:189
 msgid "Point from coordinates"
 msgstr "Ponto das coordenadas"
 
-#: poor/geocoder.py:136
+#: poor/geocoder.py:201
 msgid "Point from Plus code"
 msgstr "Ponto do Código Plus"
 
-#: poor/geocoder.py:145 poor/geocoder.py:182 poor/guide.py:123
-#: poor/router.py:136
+#: poor/geocoder.py:210 poor/geocoder.py:247 poor/guide.py:123
+#: poor/router.py:140
 msgid "Connection timed out"
 msgstr "Não foi possível se conectar"
 
@@ -66,7 +67,7 @@ msgstr "Não foi possível se conectar"
 msgid "Current position"
 msgstr "Posição atual"
 
-#: poor/keystore.py:57
+#: poor/keystore.py:63
 msgid ""
 "Register at <a "
 "href=\"https://developer.foursquare.com\">https://developer.foursquare.com</a>"
@@ -76,7 +77,7 @@ msgstr ""
 "href=\"https://developer.foursquare.com\">https://developer.foursquare.com</a>"
 " e crie o seu id de cliente e chave de API"
 
-#: poor/keystore.py:58
+#: poor/keystore.py:64
 msgid ""
 "Register at <a href=\"https://www.mapbox.com\">https://www.mapbox.com</a> "
 "and create your own API key"
@@ -84,7 +85,7 @@ msgstr ""
 "Registre em <a href=\"https://www.mapbox.com\">https://www.mapbox.com </a>e "
 "crie sua chave de API"
 
-#: poor/keystore.py:59
+#: poor/keystore.py:65
 msgid ""
 "Register at <a href=\"https://maptiler.com\">https://maptiler.com</a> and "
 "create your own API key"
@@ -92,7 +93,7 @@ msgstr ""
 "Registre em <a href=\"https://maptiler.com\">https://maptiler.com</a>e crie "
 "a sua chave de API"
 
-#: poor/keystore.py:60
+#: poor/keystore.py:66
 msgid ""
 "Register at <a "
 "href=\"https://developer.mapquest.com\">https://developer.mapquest.com</a> "
@@ -102,20 +103,25 @@ msgstr ""
 "href=\"https://developer.mapquest.com\">https://developer.mapquest.com</a>e "
 "crie a sua chave de API"
 
-#: poor/keystore.py:61
+#: poor/keystore.py:67
 msgid ""
 "Register at <a "
 "href=\"https://opencagedata.com\">https://opencagedata.com</a> and create "
 "your own API key"
 msgstr ""
+"Registre em <a "
+"href=\"https://opencagedata.com\">https://opencagedata.com</a> e crie sua "
+"chave de API"
 
-#: poor/keystore.py:62
+#: poor/keystore.py:68
 msgid ""
 "Register at <a href=\"https://stadiamaps.com\">https://stadiamaps.com</a> "
 "and create your own API key"
 msgstr ""
+"Registre em <a href=\"https://stadiamaps.com\">https://stadiamaps.com</a> e "
+"crie sua chave de API"
 
-#: poor/keystore.py:63
+#: poor/keystore.py:69
 msgid ""
 "Register at <a "
 "href=\"https://developer.here.com\">https://developer.here.com</a> and "
@@ -125,39 +131,62 @@ msgstr ""
 "href=\"https://developer.here.com\">https://developer.here.com</a> e crie a "
 "sua Chave de API de App"
 
-#: poor/keystore.py:67
+#: poor/keystore.py:70
+msgid ""
+"Register at <a href=\"https://osdatahub.os.uk/\">https://osdatahub.os.uk</a>"
+" and create your own App API Key"
+msgstr ""
+"Registre em <a href=\"https://osdatahub.os.uk/\">https://osdatahub.os.uk</a>"
+" e crie sua chave de API"
+
+#: poor/keystore.py:71
+msgid ""
+"Register at <a "
+"href=\"https://developer.tomtom.com\">https://developer.tomtom.com</a> and "
+"create your own API key"
+msgstr ""
+
+#: poor/keystore.py:75
 msgid "Foursquare Client ID"
 msgstr "ID de Cliente do Foursquare"
 
-#: poor/keystore.py:68
+#: poor/keystore.py:76
 msgid "Foursquare Client Secret"
 msgstr "Segredo de Cliente do Foursquare"
 
-#: poor/keystore.py:71
+#: poor/keystore.py:79
 msgid "Mapbox API key"
 msgstr "Chave de API do Mapbox"
 
-#: poor/keystore.py:74
+#: poor/keystore.py:82
 msgid "MapTiler API key"
 msgstr "Chave de API do MapTiler"
 
-#: poor/keystore.py:77
+#: poor/keystore.py:85
 msgid "MapQuest API key"
 msgstr "Chave de API do MapQuest"
 
-#: poor/keystore.py:80
+#: poor/keystore.py:88
 msgid "OpenCage API key"
 msgstr "Chave de API do OpenCage"
 
-#: poor/keystore.py:83
+#: poor/keystore.py:91
 msgid "Stadia Maps API key"
 msgstr "Chave de API do Stadia Maps"
 
-#: poor/keystore.py:86
+#: poor/keystore.py:94
 msgid "HERE API Key"
 msgstr "Chave de API HERE"
 
-#: poor/keystore.py:94
+#: poor/keystore.py:97
+msgid "Ordnance Survey API Key"
+msgstr "Chave de API do Ordnance Survey"
+
+#: poor/keystore.py:100
+msgid "TomTom API key"
+msgstr ""
+
+#: poor/keystore.py:108
 #, python-brace-format
 msgid ""
 "<p>Your Pure Maps installation has enabled support for HERE "
@@ -176,8 +205,24 @@ msgid ""
 " decline them. If declined, HERE support will be inactive and can be enabled"
 " later by accepting the terms in Preferences under Licenses.</p>"
 msgstr ""
+"<p>Sua instalação do Pure Maps tem suporte habilitado para os serviços "
+"HERE</p><br><p>Por favor, consulte os<a href=\"https://legal.here.com/en-"
+"gb/terms/here-end-user-terms\">termos de usuário final, <a "
+"href=\"https://legal.here.com/en-gb/terms/acceptable-use-policy\">políticas "
+"de uso, e <a href=\"https://legal.here.com/en-gb/privacy\">políticas de "
+"privacidade HERE Privacy. No contexto de uso do HERE e políticas de "
+"privacidade, o Pure Maps se comunica com o HERE usando REST "
+"API.<p></br><p>Para<a href=\"{lruri}\">motivos legais, o Pure Maps habilita "
+"o HERE buscando e roteando apenas em um perfil dedicado \"HERE Online\". "
+"Quando não está mais ativo, consulte a política de uso aceitável de 2018 "
+"para obter detalhes sobre o uso do HERE em conjunto com outros provedores, "
+"conforme previsto na seção  <a href=\"https://legal.here.com/en-"
+"gb/terms/acceptable-use-policy-2018\">Layering and Modifications</a> do "
+"documento.</p><br><p>Por favor, aceite ou recuse ors termos e políticas. Se "
+"recusar, o suporte ao HERE ficará inativo mas poderá ser habilitado "
+"posteriormente ao aceitar os termos em Preferências em Licenças .</p>"
 
-#: poor/keystore.py:109
+#: poor/keystore.py:123
 msgid "HERE End-User Terms"
 msgstr "Termos de usuário final HERE"
 
@@ -185,45 +230,49 @@ msgstr "Termos de usuário final HERE"
 msgid "Exit: "
 msgstr "Saída:"
 
-#: poor/util.py:227 poor/util.py:238 src/navigator.cpp:1002
-#: src/navigator.cpp:1014
+#: poor/router.py:134
+msgid "Not enough locations for routing"
+msgstr ""
+
+#: poor/util.py:227 poor/util.py:238 src/navigator.cpp:948
+#: src/navigator.cpp:958
 msgid "mi"
 msgstr "mi"
 
-#: poor/util.py:227 poor/util.py:238 src/navigator.cpp:1002
-#: src/navigator.cpp:1014
+#: poor/util.py:227 poor/util.py:238 src/navigator.cpp:948
+#: src/navigator.cpp:958
 msgid "miles"
 msgstr "Milhas"
 
-#: poor/util.py:231 qml/Meters.qml:85 src/navigator.cpp:1005
+#: poor/util.py:231 qml/Meters.qml:85 src/navigator.cpp:951
 msgid "ft"
 msgstr "ft"
 
-#: poor/util.py:231 src/navigator.cpp:1005
+#: poor/util.py:231 src/navigator.cpp:951
 msgid "feet"
 msgstr "Pés"
 
-#: poor/util.py:242 qml/Meters.qml:95 src/navigator.cpp:1017
+#: poor/util.py:242 qml/Meters.qml:93 src/navigator.cpp:961
 msgid "yd"
 msgstr "yd"
 
-#: poor/util.py:242 src/navigator.cpp:1017
+#: poor/util.py:242 src/navigator.cpp:961
 msgid "yards"
 msgstr "Jardas"
 
-#: poor/util.py:249 src/navigator.cpp:1026
+#: poor/util.py:249 src/navigator.cpp:968
 msgid "km"
 msgstr "km"
 
-#: poor/util.py:249 src/navigator.cpp:1026
+#: poor/util.py:249 src/navigator.cpp:968
 msgid "kilometers"
 msgstr "Quilômetros"
 
-#: poor/util.py:253 qml/Meters.qml:105 src/navigator.cpp:1029
+#: poor/util.py:253 qml/Meters.qml:101 src/navigator.cpp:971
 msgid "m"
 msgstr "m"
 
-#: poor/util.py:253 src/navigator.cpp:1029
+#: poor/util.py:253 src/navigator.cpp:971
 msgid "meters"
 msgstr "Metros"
 
@@ -279,20 +328,20 @@ msgstr "{:d} min"
 msgid "{:d} h {:d} min"
 msgstr "{:d}h{:d}min"
 
-#: poor/util.py:383
+#: poor/util.py:414
 msgid "API key missing"
 msgstr "A chave de API está faltando"
 
-#: poor/util.py:385
+#: poor/util.py:416
 msgid "Available"
 msgstr "Disponível"
 
-#: routers/here.py:319
+#: routers/here.py:319 routers/tomtom.py:235
 #, python-brace-format
 msgid "Continue for {distance}"
 msgstr "Continue por {distance}"
 
-#: routers/here.py:332
+#: routers/here.py:332 routers/tomtom.py:197
 msgid "Arrive at your destination"
 msgstr "Você chegou ao seu destino"
 
@@ -306,27 +355,27 @@ msgstr "Continue"
 
 #: routers/here.py:345
 msgid "Merge right and continue on highway"
-msgstr ""
+msgstr "Entre na faixa da direita e continue na rodovia"
 
 #: routers/here.py:347
 msgid "Merge left and continue on highway"
-msgstr ""
+msgstr "Entre na faixa da esquerda e continue na rodovia"
 
 #: routers/here.py:351
 msgid "Disembark the ferry"
 msgstr "Desembarque da balsa"
 
-#: routers/here.py:355
+#: routers/here.py:355 routers/tomtom.py:195
 msgid "Start navigation"
 msgstr "Iniciar navegação"
 
 #: routers/here.py:360
 msgid "Merge right and enter highway"
-msgstr ""
+msgstr "Ente na faixa da direita e entre na rodovia"
 
 #: routers/here.py:362
 msgid "Merge left and enter highway"
-msgstr ""
+msgstr "Entre na faixa da esquerda e entre na rodovia"
 
 #: routers/here.py:364
 msgid "Enter highway"
@@ -396,11 +445,11 @@ msgstr "Saída da rotatória"
 
 #: routers/here.py:426
 msgid "Bear right"
-msgstr ""
+msgstr "Virar à direita"
 
 #: routers/here.py:428
 msgid "Bear left"
-msgstr ""
+msgstr "Virar à esquerda"
 
 #: routers/here.py:432
 msgid "Make a sharp right"
@@ -429,6 +478,10 @@ msgstr "Faça um retorno à esquerda"
 #: routers/here.py:449
 msgid "Make a U-turn"
 msgstr "Faça um retorno"
+
+#: routers/tomtom.py:152
+msgid "TomTom request failed, check API key, quota and connection"
+msgstr ""
 
 #: guides/foursquare_settings.qml:28 routers/ValhallaSettings.qml:133
 #: routers/ValhallaSettings.qml:169 routers/ValhallaSettings.qml:222
@@ -472,7 +525,7 @@ msgstr "versão %1"
 
 #: qml/AboutPage.qml:64
 msgid "This is a limited edition distributed through Jolla Store"
-msgstr ""
+msgstr "Essa é uma edição limitada distribuída através da Jolla Store"
 
 #: qml/AboutPage.qml:71
 msgid "GitHub <a href=\"https://github.com/rinigus/pure-maps\">project page</a>"
@@ -561,84 +614,85 @@ msgstr "Locais"
 msgid "Navigation"
 msgstr "Navegação"
 
-#: qml/BasemapButton.qml:225 qml/NearbyPage.qml:106 qml/PoiEditPage.qml:57
+#: qml/BasemapButton.qml:219 qml/NearbyPage.qml:106 qml/PoiEditPage.qml:57
 #: routers/gpx_osmscout_settings.qml:54 routers/gpx_settings.qml:52
 #: routers/here_settings.qml:36 routers/mapquest_open_settings.qml:28
-#: routers/ValhallaSettings.qml:37
+#: routers/tomtom_settings.qml:31 routers/ValhallaSettings.qml:37
 msgid "Type"
 msgstr "Tipo"
 
-#: qml/BasemapButton.qml:243 qml/js/util.js:227
+#: qml/BasemapButton.qml:237 qml/js/util.js:227
 msgid "Default"
 msgstr "Padrão"
 
-#: qml/BasemapButton.qml:244
+#: qml/BasemapButton.qml:238
 msgid "Guidance"
 msgstr "Orientação"
 
-#: qml/BasemapButton.qml:245
+#: qml/BasemapButton.qml:239
 msgid "Hybrid"
 msgstr "Híbrido"
 
-#: qml/BasemapButton.qml:246
+#: qml/BasemapButton.qml:240
 msgid "Preview"
 msgstr "Prever"
 
-#: qml/BasemapButton.qml:247
+#: qml/BasemapButton.qml:241
 msgid "Satellite"
 msgstr "Satélite"
 
-#: qml/BasemapButton.qml:248
+#: qml/BasemapButton.qml:242
 msgid "Terrain"
 msgstr "Terreno"
 
-#: qml/BasemapButton.qml:249 routers/here_settings.qml:179
+#: qml/BasemapButton.qml:243 routers/here_settings.qml:179
+#: routers/tomtom_settings.qml:92
 msgid "Traffic"
 msgstr "Tráfego"
 
-#: qml/BasemapButton.qml:265
+#: qml/BasemapButton.qml:259
 msgid "Light"
 msgstr "Luz"
 
-#: qml/BasemapButton.qml:283
+#: qml/BasemapButton.qml:277
 msgid "Day"
 msgstr "Dia"
 
-#: qml/BasemapButton.qml:284
+#: qml/BasemapButton.qml:278
 msgid "Night"
 msgstr "Noite"
 
-#: qml/BasemapButton.qml:300
+#: qml/BasemapButton.qml:294
 msgid "Transport"
 msgstr "Transporte"
 
-#: qml/BasemapButton.qml:318 qml/PreferencesPage.qml:463 qml/RoutePage.qml:644
+#: qml/BasemapButton.qml:312 qml/PreferencesPage.qml:463 qml/RoutePage.qml:644
 #: routers/gpx_osmscout_settings.qml:55 routers/gpx_settings.qml:53
 #: routers/here_settings.qml:37 routers/mapquest_open_settings.qml:29
-#: routers/ValhallaSettings.qml:38
+#: routers/tomtom_settings.qml:32 routers/ValhallaSettings.qml:38
 msgid "Bicycle"
 msgstr "Bicicleta"
 
-#: qml/BasemapButton.qml:319 qml/PreferencesPage.qml:463 qml/RoutePage.qml:644
+#: qml/BasemapButton.qml:313 qml/PreferencesPage.qml:463 qml/RoutePage.qml:644
 #: routers/gpx_osmscout_settings.qml:55 routers/gpx_settings.qml:53
 #: routers/here_settings.qml:37 routers/mapquest_open_settings.qml:29
-#: routers/ValhallaSettings.qml:38
+#: routers/tomtom_settings.qml:32 routers/ValhallaSettings.qml:38
 msgid "Car"
 msgstr "Carro"
 
-#: qml/BasemapButton.qml:320 routers/ValhallaSettings.qml:150
+#: qml/BasemapButton.qml:314 routers/ValhallaSettings.qml:150
 msgid "Walking"
 msgstr "Caminhada"
 
-#: qml/BasemapButton.qml:321 routers/ValhallaSettings.qml:38
+#: qml/BasemapButton.qml:315 routers/ValhallaSettings.qml:38
 msgid "Public transport"
 msgstr "Transporte público"
 
-#: qml/BasemapButton.qml:437
+#: qml/BasemapButton.qml:431
 msgid "Map scale"
 msgstr "Escala do mapa"
 
-#: qml/BasemapButton.qml:452
+#: qml/BasemapButton.qml:446
 msgid "Map scale during navigation"
 msgstr "Escala do mapa durante a navegação"
 
@@ -648,11 +702,11 @@ msgstr "%1 (padrão)"
 
 #: qml/BasemapPage.qml:49
 msgid "%1 (default, disabled, API key missing)"
-msgstr ""
+msgstr "%1 (padrão, desabilitado, chave de API necessária)"
 
 #: qml/BasemapPage.qml:50
 msgid "%1 (disabled, API key missing)"
-msgstr ""
+msgstr "%1 (desabilitado, chave de API necessária)"
 
 #: qml/BasemapPage.qml:56
 msgid "Map: %1"
@@ -737,7 +791,7 @@ msgstr "Motor de busca"
 
 #: qml/GeocoderPage.qml:54 qml/GuidePage.qml:55 qml/RouterPage.qml:53
 msgid "%1 (disabled, %2)"
-msgstr ""
+msgstr "%1 (desabilitado, %2)"
 
 #: qml/InitPage.qml:34
 msgid "Initializing"
@@ -749,7 +803,7 @@ msgstr "Dispensar"
 
 #: qml/InitPage.qml:66
 msgid "Missing %1 key"
-msgstr ""
+msgstr "Necessária chave de %1"
 
 #: qml/InitPage.qml:67
 msgid ""
@@ -757,6 +811,9 @@ msgid ""
 "your personal API key in Preferences. This key is not needed if you plan to "
 "use Pure Maps with the offline map provider."
 msgstr ""
+"Sua instalação está sem a chave de API. Por favor registre em %1 and "
+"preencha sua chave pessoal de API em Preferências. Essa chave não é "
+"necessária se você planeja usar o Pure Maps como provedor de mapas offline."
 
 #: qml/InitPage.qml:88
 msgid "Pure Maps at Jolla Store"
@@ -768,6 +825,9 @@ msgid ""
 "\n"
 "To get fully functional Pure Maps, it is recommended to use Sailfish Chum and install Pure Maps from there."
 msgstr ""
+"Você está usando o Pure Maps distribuído pela Jolla Store. Devido a restrições da Jolla Store, o Pure Maps distribuído pela loja tem diversas limitações. Com a introdução do Sailjail, limitações incluem não possibilidade de dar comandos de voz, mostrar a rua atual e limites de velocidades através de redes de correspondência de ruas.\n"
+"\n"
+"Para ter acesso a todas as funcionalidades do Pure Mapas, é recomendável usar o Sailfish Chum e instalar o Pure Map de lá."
 
 #: qml/LanguageSelector.qml:24
 msgid "Language"
@@ -784,6 +844,10 @@ msgstr "Recusar"
 #: qml/LicensePage.qml:48
 msgid "Accept license"
 msgstr "Aceitar licença"
+
+#: qml/Main.qml:29
+msgid "Pure Maps"
+msgstr "Pure Maps"
 
 #: qml/MapErrorPage.qml:25
 msgid "Error"
@@ -810,6 +874,12 @@ msgid ""
 "href=\"https://rinigus.github.io/osmscout-server\">OSM Scout Server "
 "manual</a> for details."
 msgstr ""
+"Você está usando um perfil offline. Tenha certeza que você tem o OSM Scout "
+"Server instalado e rodando. Dependendo do seu sistema, ele está disponível "
+"em lojas de aplicativos (Chum para Sailfish OS, OpenStore para Ubuntu "
+"Touch), Flathub ou de sua distribuição. Veja o <a "
+"href=\"https://rinigus.github.io/osmscout-server\">manual do OSM Scout "
+"Server</a> para detalhes."
 
 #: qml/MapErrorPage.qml:62
 msgid ""
@@ -823,27 +893,27 @@ msgstr ""
 msgid "Preferences"
 msgstr "Configurações"
 
-#: qml/MapErrorPage.qml:106 qml/MenuPage.qml:112
+#: qml/MapErrorPage.qml:105 qml/MenuPage.qml:112
 msgid "Profile"
 msgstr "Perfil"
 
-#: qml/MapErrorPage.qml:118 qml/MenuPage.qml:116
+#: qml/MapErrorPage.qml:117 qml/MenuPage.qml:116
 msgid "Online"
 msgstr "Online"
 
-#: qml/MapErrorPage.qml:118 qml/MenuPage.qml:122
+#: qml/MapErrorPage.qml:117 qml/MenuPage.qml:122
 msgid "Offline"
 msgstr "Offline"
 
-#: qml/MapErrorPage.qml:119 qml/MenuPage.qml:129
+#: qml/MapErrorPage.qml:118 qml/MenuPage.qml:129
 msgid "HERE - Online"
 msgstr "HERE - Online"
 
-#: qml/MapErrorPage.qml:119 qml/MenuPage.qml:129
+#: qml/MapErrorPage.qml:118 qml/MenuPage.qml:129
 msgid "HERE (disabled, API key missing)"
-msgstr ""
+msgstr "HERE (desabilitado, chave de API necessária)"
 
-#: qml/MapErrorPage.qml:120 qml/MenuPage.qml:136
+#: qml/MapErrorPage.qml:119 qml/MenuPage.qml:136
 msgid "Mixed"
 msgstr "Misto"
 
@@ -851,20 +921,20 @@ msgstr "Misto"
 msgid "Stop navigation to select POI"
 msgstr "Pare a navegação para selecionar PDI"
 
-#: qml/Map.qml:655 qml/NavigationPage.qml:207 qml/PoiBlock.qml:258
+#: qml/Map.qml:650 qml/NavigationPage.qml:207 qml/PoiBlock.qml:258
 #: qml/RoutePage.qml:173
 msgid "Origin"
 msgstr "Origem"
 
-#: qml/Map.qml:657 qml/NavigationPage.qml:210 qml/PoiBlock.qml:278
+#: qml/Map.qml:652 qml/NavigationPage.qml:210 qml/PoiBlock.qml:278
 msgid "Final destination"
 msgstr "Destino final"
 
-#: qml/Map.qml:659
+#: qml/Map.qml:654
 msgid "✓"
 msgstr "✓"
 
-#: qml/Map.qml:662
+#: qml/Map.qml:657
 msgid "#%1"
 msgstr "#%1"
 
@@ -892,13 +962,13 @@ msgstr "Compartilhar a localização atual (não implementado)"
 msgid "Share Current Position"
 msgstr "Compartilhar posição atual"
 
-#: qml/Meters.qml:85 qml/Meters.qml:95 qml/NavigationCurrentBlock.qml:354
+#: qml/Meters.qml:85 qml/Meters.qml:93 qml/NavigationCurrentBlock.qml:354
 #: qml/NavigationCurrentBlock.qml:355 qml/NavigationSpeedBlock.qml:81
 #: qml/NavigationSpeedBlock.qml:82
 msgid "mph"
 msgstr "mph"
 
-#: qml/Meters.qml:105 qml/NavigationCurrentBlock.qml:356
+#: qml/Meters.qml:101 qml/NavigationCurrentBlock.qml:356
 #: qml/NavigationSpeedBlock.qml:83
 msgid "km/h"
 msgstr "km/h"
@@ -1061,11 +1131,11 @@ msgstr "Procurando rota"
 msgid "Routing failed: %1"
 msgstr "Não foi possível encontrar rota: %1"
 
-#: qml/Navigator.qml:238 src/navigator.cpp:1099
+#: qml/Navigator.qml:238 src/navigator.cpp:1042
 msgid "Traffic and route updated"
 msgstr "Tráfego e rota atualizados"
 
-#: qml/Navigator.qml:238 src/navigator.cpp:1096
+#: qml/Navigator.qml:238 src/navigator.cpp:1039
 msgid "New route found"
 msgstr "Nova rota encontrada"
 
@@ -1073,7 +1143,7 @@ msgstr "Nova rota encontrada"
 msgid "Route found"
 msgstr "Rota encontrada"
 
-#: qml/Navigator.qml:250 src/navigator.cpp:1098
+#: qml/Navigator.qml:250 src/navigator.cpp:1041
 msgid "Routing failed"
 msgstr "Não foi possível encontrar rota"
 
@@ -1081,7 +1151,7 @@ msgstr "Não foi possível encontrar rota"
 msgid "Updating traffic"
 msgstr "Atualizando tráfego"
 
-#: qml/Navigator.qml:282 src/navigator.cpp:1097
+#: qml/Navigator.qml:282 src/navigator.cpp:1040
 msgid "Rerouting"
 msgstr "Recalculando rota"
 
@@ -1392,7 +1462,7 @@ msgstr "Local"
 msgid "International"
 msgstr "Internacional"
 
-#: qml/PreferencesPage.qml:65
+#: qml/PreferencesPage.qml:65 routers/tomtom_settings.qml:54
 msgid "Arabic"
 msgstr "Árabe"
 
@@ -1726,7 +1796,7 @@ msgstr "Nenhum"
 #: qml/PreferencesPage.qml:463 qml/RoutePage.qml:644
 #: routers/gpx_osmscout_settings.qml:55 routers/gpx_settings.qml:53
 #: routers/here_settings.qml:37 routers/mapquest_open_settings.qml:29
-#: routers/ValhallaSettings.qml:38
+#: routers/tomtom_settings.qml:32 routers/ValhallaSettings.qml:38
 msgid "Foot"
 msgstr "A pé"
 
@@ -1801,6 +1871,9 @@ msgid ""
 "Timeout between traffic information updates leading to possible rerouting. "
 "This is active only while routing."
 msgstr ""
+"Intervalo entre as atualizações das informações de trânsito podem levar a um"
+" redirecionamento da rota. Esse recurso fica ativo apenas durante o cálculo "
+"da rota."
 
 #: qml/PreferencesPage.qml:597
 msgid "Update traffic while routing"
@@ -1851,6 +1924,8 @@ msgid ""
 "Accuracy of the positioning supported by device. Deviation from the route "
 "below the specified accuracy will be ignored."
 msgstr ""
+"Precisão de posicionamento suportada pelo dispositivo. Desvios da rota "
+"abaixo da precisão especificada serão ignorados."
 
 #: qml/PreferencesPage.qml:650
 msgid "Positioning accuracy"
@@ -2034,6 +2109,9 @@ msgid ""
 "\n"
 "Pure Maps supports Mimic, Flite, PicoTTS, and Espeak TTS engines. Unless you are using Pure Maps through Flatpak or OpenStore, the engines have to be installed separately. Sailfish OS users can find the engines at Chum."
 msgstr ""
+"Nenhum motor disponível para a língua selecionada.\n"
+"\n"
+"Pure Maps suporta motores Mimic, Flite, PicoTTS e Espeak TTS. Se você estiver usando o Pure Maps através do Flatpak ou OpenStore, o motor tem que ser instalado separadamente. Usuários do Sailfish OS podem encontrar motores na Chum."
 
 #: qml/PreferencesPage.qml:1022
 msgid "Development"
@@ -2063,17 +2141,13 @@ msgstr "Colocar posição no centro do mapa"
 msgid "Show current zoom level"
 msgstr "Mostrar nível atual de zoom"
 
-#: qml/pure-maps.qml:30
-msgid "Pure Maps"
-msgstr "Pure Maps"
-
 #: qml/RouteOverallInfo.qml:132
 msgid "Total"
 msgstr "Total"
 
 #: qml/RouteOverallInfo.qml:167
 msgid "incl %1 traffic delay"
-msgstr ""
+msgstr "Incluir %1 atraso de tráfego"
 
 #: qml/RoutePage.qml:34
 msgid "Stop"
@@ -2199,16 +2273,16 @@ msgstr "Motor de rotas"
 msgid "Modes: %1"
 msgstr "Modo: %1"
 
-#: qml/ScaleBar.qml:208
+#: qml/ScaleBar.qml:204
 msgid "Auto-zoom requires auto-centering to be enabled"
 msgstr ""
 "O zoom automático requer que o centralizamento automático esteja habilitado"
 
-#: qml/ScaleBar.qml:219
+#: qml/ScaleBar.qml:215
 msgid "Auto-zoom on"
 msgstr "Zoom automático ligado"
 
-#: qml/ScaleBar.qml:220
+#: qml/ScaleBar.qml:216
 msgid "Auto-zoom off"
 msgstr "Zoom automático desligado"
 
@@ -2265,7 +2339,8 @@ msgstr "Ônibus"
 msgid "High-occupancy vehicle (HOV)"
 msgstr "Veículo de Alta Ocupação (VAO)"
 
-#: routers/gpx_osmscout_settings.qml:56 routers/ValhallaSettings.qml:39
+#: routers/gpx_osmscout_settings.qml:56 routers/tomtom_settings.qml:32
+#: routers/ValhallaSettings.qml:39
 msgid "Motorcycle"
 msgstr "Motocicleta"
 
@@ -2274,7 +2349,8 @@ msgstr "Motocicleta"
 msgid "Motor Scooter"
 msgstr "Lambreta"
 
-#: routers/gpx_osmscout_settings.qml:77 routers/ValhallaSettings.qml:60
+#: routers/gpx_osmscout_settings.qml:77 routers/tomtom_settings.qml:55
+#: routers/ValhallaSettings.qml:60
 msgid "Bulgarian (Bulgaria)"
 msgstr "búlgaro (Bulgária)"
 
@@ -2284,32 +2360,35 @@ msgid "Catalan (Spain)"
 msgstr "catalão (Espanha)"
 
 #: routers/gpx_osmscout_settings.qml:79 routers/here_settings.qml:78
-#: routers/ValhallaSettings.qml:62
+#: routers/tomtom_settings.qml:56 routers/ValhallaSettings.qml:62
 msgid "Czech (Czechia)"
 msgstr "tcheco (Tchéquia)"
 
 #: routers/gpx_osmscout_settings.qml:80 routers/here_settings.qml:79
-#: routers/ValhallaSettings.qml:63
+#: routers/tomtom_settings.qml:57 routers/ValhallaSettings.qml:63
 msgid "Danish (Denmark)"
 msgstr "dinamarquês (Dinamarca)"
 
 #: routers/gpx_osmscout_settings.qml:81 routers/here_settings.qml:90
-#: routers/mapquest_open_settings.qml:57 routers/ValhallaSettings.qml:64
+#: routers/mapquest_open_settings.qml:57 routers/tomtom_settings.qml:58
+#: routers/ValhallaSettings.qml:64
 msgid "German (Germany)"
 msgstr "alemão (Alemanha)"
 
 #: routers/gpx_osmscout_settings.qml:82 routers/here_settings.qml:91
-#: routers/ValhallaSettings.qml:65
+#: routers/tomtom_settings.qml:59 routers/ValhallaSettings.qml:65
 msgid "Greek (Greece)"
 msgstr "grego (Grécia)"
 
 #: routers/gpx_osmscout_settings.qml:83 routers/here_settings.qml:82
-#: routers/mapquest_open_settings.qml:58 routers/ValhallaSettings.qml:66
+#: routers/mapquest_open_settings.qml:58 routers/tomtom_settings.qml:60
+#: routers/ValhallaSettings.qml:66
 msgid "English (United Kingdom)"
 msgstr "inglês (Reino Unido)"
 
 #: routers/gpx_osmscout_settings.qml:84 routers/here_settings.qml:83
-#: routers/mapquest_open_settings.qml:59 routers/ValhallaSettings.qml:67
+#: routers/mapquest_open_settings.qml:59 routers/tomtom_settings.qml:61
+#: routers/ValhallaSettings.qml:67
 msgid "English (United States)"
 msgstr "inglês (Estados Unidos)"
 
@@ -2318,7 +2397,8 @@ msgid "English Pirate"
 msgstr "Inglês de Piratas"
 
 #: routers/gpx_osmscout_settings.qml:86 routers/here_settings.qml:144
-#: routers/mapquest_open_settings.qml:60 routers/ValhallaSettings.qml:69
+#: routers/mapquest_open_settings.qml:60 routers/tomtom_settings.qml:62
+#: routers/ValhallaSettings.qml:69
 msgid "Spanish (Spain)"
 msgstr "Espanhol (Espanha)"
 
@@ -2327,12 +2407,13 @@ msgid "Estonian (Estonia)"
 msgstr "estoniano (Estônia)"
 
 #: routers/gpx_osmscout_settings.qml:88 routers/here_settings.qml:86
-#: routers/ValhallaSettings.qml:71
+#: routers/tomtom_settings.qml:64 routers/ValhallaSettings.qml:71
 msgid "Finnish (Finland)"
 msgstr "finlandês (Finlândia)"
 
 #: routers/gpx_osmscout_settings.qml:89 routers/here_settings.qml:87
-#: routers/mapquest_open_settings.qml:63 routers/ValhallaSettings.qml:72
+#: routers/mapquest_open_settings.qml:63 routers/tomtom_settings.qml:65
+#: routers/ValhallaSettings.qml:72
 msgid "French (France)"
 msgstr "Francês (França)"
 
@@ -2342,12 +2423,12 @@ msgid "Hindi (India)"
 msgstr "híndi (Índia)"
 
 #: routers/gpx_osmscout_settings.qml:91 routers/here_settings.qml:96
-#: routers/ValhallaSettings.qml:74
+#: routers/tomtom_settings.qml:66 routers/ValhallaSettings.qml:74
 msgid "Hungarian (Hungary)"
 msgstr "húngaro (Hungria)"
 
 #: routers/gpx_osmscout_settings.qml:92 routers/here_settings.qml:101
-#: routers/ValhallaSettings.qml:75
+#: routers/tomtom_settings.qml:68 routers/ValhallaSettings.qml:75
 msgid "Italian (Italy)"
 msgstr "italiano (Itália)"
 
@@ -2356,27 +2437,28 @@ msgstr "italiano (Itália)"
 msgid "Japanese (Japan)"
 msgstr "japonês (Japão)"
 
-#: routers/gpx_osmscout_settings.qml:94 routers/ValhallaSettings.qml:77
+#: routers/gpx_osmscout_settings.qml:94 routers/tomtom_settings.qml:72
+#: routers/ValhallaSettings.qml:77
 msgid "Norwegian Bokmål (Norway)"
 msgstr "bokmål norueguês (Noruega)"
 
 #: routers/gpx_osmscout_settings.qml:95 routers/here_settings.qml:81
-#: routers/ValhallaSettings.qml:78
+#: routers/tomtom_settings.qml:73 routers/ValhallaSettings.qml:78
 msgid "Dutch (Netherlands)"
 msgstr "holandês (Países Baixos)"
 
 #: routers/gpx_osmscout_settings.qml:96 routers/here_settings.qml:128
-#: routers/ValhallaSettings.qml:79
+#: routers/tomtom_settings.qml:74 routers/ValhallaSettings.qml:79
 msgid "Polish (Poland)"
 msgstr "polonês (Polônia)"
 
 #: routers/gpx_osmscout_settings.qml:97 routers/here_settings.qml:129
-#: routers/ValhallaSettings.qml:80
+#: routers/tomtom_settings.qml:75 routers/ValhallaSettings.qml:80
 msgid "Portuguese (Brazil)"
 msgstr "português (Brasil)"
 
 #: routers/gpx_osmscout_settings.qml:98 routers/here_settings.qml:130
-#: routers/ValhallaSettings.qml:81
+#: routers/tomtom_settings.qml:76 routers/ValhallaSettings.qml:81
 msgid "Portuguese (Portugal)"
 msgstr "português (Portugal)"
 
@@ -2386,27 +2468,28 @@ msgid "Romanian (Romania)"
 msgstr "romeno (Romênia)"
 
 #: routers/gpx_osmscout_settings.qml:100 routers/here_settings.qml:135
-#: routers/mapquest_open_settings.qml:64 routers/ValhallaSettings.qml:83
+#: routers/mapquest_open_settings.qml:64 routers/tomtom_settings.qml:77
+#: routers/ValhallaSettings.qml:83
 msgid "Russian (Russia)"
 msgstr "russo (Rússia)"
 
 #: routers/gpx_osmscout_settings.qml:101 routers/here_settings.qml:142
-#: routers/ValhallaSettings.qml:84
+#: routers/tomtom_settings.qml:78 routers/ValhallaSettings.qml:84
 msgid "Slovak (Slovakia)"
 msgstr "eslovaco (Eslováquia)"
 
 #: routers/gpx_osmscout_settings.qml:102 routers/here_settings.qml:143
-#: routers/ValhallaSettings.qml:85
+#: routers/tomtom_settings.qml:79 routers/ValhallaSettings.qml:85
 msgid "Slovenian (Slovenia)"
 msgstr "esloveno (Eslovênia)"
 
 #: routers/gpx_osmscout_settings.qml:103 routers/here_settings.qml:146
-#: routers/ValhallaSettings.qml:86
+#: routers/tomtom_settings.qml:80 routers/ValhallaSettings.qml:86
 msgid "Swedish (Sweden)"
 msgstr "sueco (Suécia)"
 
 #: routers/gpx_osmscout_settings.qml:104 routers/here_settings.qml:154
-#: routers/ValhallaSettings.qml:87
+#: routers/tomtom_settings.qml:82 routers/ValhallaSettings.qml:87
 msgid "Turkish (Turkey)"
 msgstr "turco (Turquia)"
 
@@ -2422,7 +2505,7 @@ msgstr "Opções gerais"
 msgid "Taxi"
 msgstr "Táxi"
 
-#: routers/here_settings.qml:59
+#: routers/here_settings.qml:59 routers/tomtom_settings.qml:53
 msgid "Afrikaans"
 msgstr "africâner"
 
@@ -2478,7 +2561,7 @@ msgstr "chinês (China)"
 msgid "Chinese (Hong Kong SAR China)"
 msgstr "chinês (Hong Kong, RAE da China)"
 
-#: routers/here_settings.qml:76
+#: routers/here_settings.qml:76 routers/tomtom_settings.qml:83
 msgid "Chinese (Taiwan)"
 msgstr "chinês (Taiwan)"
 
@@ -2526,7 +2609,7 @@ msgstr "islandês"
 msgid "Igbo (Latin)"
 msgstr "igbo (latim)"
 
-#: routers/here_settings.qml:99
+#: routers/here_settings.qml:99 routers/tomtom_settings.qml:67
 msgid "Indonesian (Indonesia)"
 msgstr "indonésio (Indonésia)"
 
@@ -2558,7 +2641,7 @@ msgstr "quiniaruanda (Ruanda)"
 msgid "Konkani"
 msgstr "concani"
 
-#: routers/here_settings.qml:109
+#: routers/here_settings.qml:109 routers/tomtom_settings.qml:69
 msgid "Korean (South Korea)"
 msgstr "coreano (Coreia do Sul)"
 
@@ -2574,7 +2657,7 @@ msgstr "quirguiz (cirílico)"
 msgid "Latvian"
 msgstr "letão"
 
-#: routers/here_settings.qml:113
+#: routers/here_settings.qml:113 routers/tomtom_settings.qml:70
 msgid "Lithuanian"
 msgstr "lituano"
 
@@ -2586,7 +2669,7 @@ msgstr "luxemburguês"
 msgid "Macedonian"
 msgstr "macedônio"
 
-#: routers/here_settings.qml:116
+#: routers/here_settings.qml:116 routers/tomtom_settings.qml:71
 msgid "Malay (Malaysia)"
 msgstr "malaio (Malásia)"
 
@@ -2682,7 +2765,7 @@ msgstr "tártaro (cirílico)"
 msgid "Telugu"
 msgstr "télugo"
 
-#: routers/here_settings.qml:151
+#: routers/here_settings.qml:151 routers/tomtom_settings.qml:81
 msgid "Thai (Thailand)"
 msgstr "tailandês (Tailândia)"
 
@@ -2726,15 +2809,16 @@ msgstr "zulu (África do Sul)"
 msgid "Advanced options"
 msgstr "Opções avançadas"
 
-#: routers/here_settings.qml:193 routers/ValhallaSettings.qml:103
+#: routers/here_settings.qml:193 routers/tomtom_settings.qml:105
+#: routers/ValhallaSettings.qml:103
 msgid "Prefer shorter route"
 msgstr "Preferir rota curta"
 
-#: routers/here_settings.qml:205
+#: routers/here_settings.qml:205 routers/tomtom_settings.qml:117
 msgid "Avoid tolls"
 msgstr "Evitar pedágios"
 
-#: routers/here_settings.qml:217
+#: routers/here_settings.qml:217 routers/tomtom_settings.qml:129
 msgid "Avoid highways"
 msgstr "Evitar rodovias"
 
@@ -2742,7 +2826,7 @@ msgstr "Evitar rodovias"
 msgid "Avoid tunnels"
 msgstr "Evitar túneis"
 
-#: routers/here_settings.qml:241
+#: routers/here_settings.qml:241 routers/tomtom_settings.qml:153
 msgid "Avoid dirt roads"
 msgstr "Evitar estradas de terra"
 
@@ -2750,13 +2834,13 @@ msgstr "Evitar estradas de terra"
 msgid "Avoid difficult turns"
 msgstr "Evitar curvas difíceis"
 
-#: routers/here_settings.qml:265
+#: routers/here_settings.qml:265 routers/tomtom_settings.qml:141
 msgid "Avoid ferries"
 msgstr "Evitar balsas"
 
 #: routers/here_settings.qml:277
 msgid "Avoid car trains"
-msgstr ""
+msgstr "Evitar comboios de carros"
 
 #: routers/here_settings.qml:289
 msgid "Avoid seasonally closed roads"
@@ -2766,7 +2850,7 @@ msgstr "Evitar estradas sazonalmente fechadas"
 msgid "Try to avoid tolls"
 msgstr "Tentar evitar pedágios"
 
-#: routers/mapquest_open_settings.qml:61
+#: routers/mapquest_open_settings.qml:61 routers/tomtom_settings.qml:63
 msgid "Spanish (Mexico)"
 msgstr "Espanhol (México)"
 
@@ -2938,67 +3022,68 @@ msgstr "Transferências"
 msgid "Alternatives"
 msgstr "Alternativas"
 
-#: src/cmdlineparser.cpp:20
+#: src/cmdlineparser.cpp:21
 msgid "Displays help on commandline options."
 msgstr "Mostra ajuda nas opções de linha de comando."
 
-#: src/cmdlineparser.cpp:22
+#: src/cmdlineparser.cpp:24
 msgid "Displays version information."
 msgstr "Mostra informação de versão."
 
-#: src/cmdlineparser.cpp:25
+#: src/cmdlineparser.cpp:30
 msgid "Show location given by geo:latitude,longitude URI or perform search."
 msgstr ""
 "Mostra localização dada por URI de geo:latitude,longitude ou realiza "
 "pesquisa."
 
-#: src/navigator.cpp:422 src/navigator.cpp:525
+#: src/navigator.cpp:404 src/navigator.cpp:495
 msgid "Preparing to start navigation"
 msgstr "Preparando navegação"
 
-#: src/navigator.cpp:464
+#: src/navigator.cpp:441
 msgid "Moving in a wrong direction"
 msgstr "Você está indo na direção contrária"
 
-#: src/navigator.cpp:474
+#: src/navigator.cpp:449
 msgid "Away from route"
 msgstr "Longe da rota"
 
-#: src/navigator.cpp:514
+#: src/navigator.cpp:486
 msgid "Position imprecise: accuracy %1"
 msgstr "Posição imprecisa: precisão de %1"
 
-#: src/navigator.cpp:520 src/navigator.cpp:1101
+#: src/navigator.cpp:491 src/navigator.cpp:1044
 msgid "Position unknown"
 msgstr "Posição desconhecida"
 
-#. TRANSLATORS: Example: In 500 m, turn right onto Broadway. Translate "In"
-#. and adjust the order if needed
-#: src/navigator.cpp:686 src/navigator.cpp:697
+#. TRANSLATORS: Example: In 500 m, turn right onto Broadway. Translate
+#. "In" and adjust the order if needed
+#: src/navigator.cpp:653 src/navigator.cpp:664
 msgid "In %2, %1"
 msgstr "Em %2, %1"
 
 #. TRANSLATORS: Keep %1 and %2 as they are, will be replaced with numerical
-#. hours (%1) and minutes (%2)
-#: src/navigator.cpp:1047
+#. hours (%1) and minutes
+#. (%2)
+#: src/navigator.cpp:988
 msgid "%1 h %2 min"
 msgstr "%1 h %2 min"
 
 #. TRANSLATORS: Keep %1 as it is, it will be replaced with numerical minutes
 #. (%1)
-#: src/navigator.cpp:1050
+#: src/navigator.cpp:992
 msgid "%1 min"
 msgstr "%1 min"
 
-#: src/navigator.cpp:1095
+#: src/navigator.cpp:1038
 msgid "Starting navigation"
 msgstr "Iniciando navegação"
 
-#: src/navigator.cpp:1100
+#: src/navigator.cpp:1043
 msgid "Position imprecise"
 msgstr "Localização imprecisa"
 
-#: src/navigator.cpp:1102
+#: src/navigator.cpp:1045
 msgid "Position available"
 msgstr "Localização disponível"
 
@@ -3023,44 +3108,53 @@ msgid "Search based on OpenStreetMap data. Supports autocomplete"
 msgstr "Pesquisa baseada em dados do OpenStreetMap. Suporta autocompletar."
 
 #: ⁨standard input⁩:6
+msgid "Search by TomTom. Supports autocomplete"
+msgstr ""
+
+#: ⁨standard input⁩:7
 msgid "Venues listed and reviewed by Foursquare users"
 msgstr "Locais listados e avaliados por usuários do Foursquare"
 
-#: ⁨standard input⁩:7
+#: ⁨standard input⁩:8
 msgid "Points of interest from OpenStreetMap data"
 msgstr "Pontos de interesse do OpenStreetMap"
 
-#: ⁨standard input⁩:8
+#: ⁨standard input⁩:9
 msgid "Routing along GPX track"
 msgstr "Calculando rota na trilha GPX"
 
-#: ⁨standard input⁩:9 ⁨standard input⁩:11 ⁨standard input⁩:13 ⁨standard
-#: input⁩:15 ⁨standard input⁩:17 ⁨standard input⁩:19 ⁨standard input⁩:21
+#: ⁨standard input⁩:10 ⁨standard input⁩:12 ⁨standard input⁩:14 ⁨standard
+#: input⁩:16 ⁨standard input⁩:18 ⁨standard input⁩:20 ⁨standard input⁩:22
+#: ⁨standard input⁩:24
 msgid "car"
 msgstr "carro"
 
-#: ⁨standard input⁩:9 ⁨standard input⁩:11 ⁨standard input⁩:13 ⁨standard
-#: input⁩:15 ⁨standard input⁩:17 ⁨standard input⁩:21
+#: ⁨standard input⁩:10 ⁨standard input⁩:12 ⁨standard input⁩:14 ⁨standard
+#: input⁩:16 ⁨standard input⁩:18 ⁨standard input⁩:22 ⁨standard input⁩:24
 msgid "bicycle"
 msgstr "bicicleta"
 
-#: ⁨standard input⁩:9 ⁨standard input⁩:11 ⁨standard input⁩:13 ⁨standard
-#: input⁩:15 ⁨standard input⁩:17 ⁨standard input⁩:21
+#: ⁨standard input⁩:10 ⁨standard input⁩:12 ⁨standard input⁩:14 ⁨standard
+#: input⁩:16 ⁨standard input⁩:18 ⁨standard input⁩:22 ⁨standard input⁩:24
 msgid "foot"
 msgstr "a pé"
 
-#: ⁨standard input⁩:10
+#: ⁨standard input⁩:11
 msgid "Routing along GPX track processed by OSM Scout Server"
 msgstr "Calculando rota na trilha GPX processada pelo OSM Scout Server"
 
-#: ⁨standard input⁩:12
+#: ⁨standard input⁩:13
 msgid "Routing by HERE"
 msgstr "Navegação por HERE"
 
-#: ⁨standard input⁩:14 ⁨standard input⁩:16 ⁨standard input⁩:18
+#: ⁨standard input⁩:15 ⁨standard input⁩:17 ⁨standard input⁩:19
 msgid "Routing based on OpenStreetMap data"
 msgstr "Rota calculada usando o OpenStreetMap"
 
-#: ⁨standard input⁩:20
+#: ⁨standard input⁩:21
 msgid "Routing by Valhalla based on OpenStreetMap data"
 msgstr "Rotas calculadas pelo Valhalla baseado no OpenStreetMap"
+
+#: ⁨standard input⁩:23
+msgid "Routing by TomTom, with live traffic"
+msgstr ""
