@@ -6,10 +6,15 @@ ENV DEBIAN_FRONTEND=noninteractive
 COPY common/install-debian-packages.sh /tmp/install-debian-packages.sh
 COPY common/build-s2geometry.sh /tmp/build-s2geometry.sh
 COPY common/build-map-qml-deps.sh /tmp/build-map-qml-deps.sh
+COPY common/install-clang-format.sh /tmp/install-clang-format.sh
 
 RUN chmod +x /tmp/install-debian-packages.sh \
     && /tmp/install-debian-packages.sh qt5 \
     && rm -f /tmp/install-debian-packages.sh
+
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin \
+    bash /tmp/install-clang-format.sh \
+    && rm -f /tmp/install-clang-format.sh
 
 RUN chmod +x /tmp/build-s2geometry.sh \
     && /tmp/build-s2geometry.sh \

@@ -7,6 +7,7 @@ ENV LANG=C.UTF-8 \
 COPY common/build-s2geometry.sh /tmp/build-s2geometry.sh
 COPY common/build-pyotherside.sh /tmp/build-pyotherside.sh
 COPY common/build-map-qml-deps.sh /tmp/build-map-qml-deps.sh
+COPY common/install-clang-format.sh /tmp/install-clang-format.sh
 
 RUN dnf install -y \
         autoconf \
@@ -28,6 +29,7 @@ RUN dnf install -y \
         mesa-libGL-devel \
         ninja-build \
         openssl-devel \
+        pipx \
         pulseaudio-libs \
         python3 \
         python3-devel \
@@ -47,6 +49,10 @@ RUN dnf install -y \
         xz \
         zlib-devel \
     && dnf clean all
+
+RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin \
+    bash /tmp/install-clang-format.sh \
+    && rm -f /tmp/install-clang-format.sh
 
 RUN chmod +x /tmp/build-s2geometry.sh \
     && /tmp/build-s2geometry.sh \

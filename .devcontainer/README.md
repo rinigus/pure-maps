@@ -20,6 +20,9 @@ The shared scripts are organized as follows:
   Fedora container because Fedora does not provide the needed package.
 * `common/create-user.sh` contains the common user-creation logic. The current
   Dockerfiles keep that logic inline.
+* `common/install-clang-format.sh` installs the pinned C++ formatter used by
+  formatting CI. Both containers install it system-wide for VS Code and
+  `tools/format-cpp`.
 
 Source archives cloned during image builds are placed under `/opt` and removed
 before the image layer completes.
@@ -73,6 +76,8 @@ The VSCode customization installs Qt, CMake, and C++ extensions, enables CMake
 presets, and configures the container Qt path for the Qt extension. Qt 6
 containers also point the Qt QML extension at the distro `qmlls` executable and
 disable the prompt to download another one.
+The containers configure the C++ extension to use the pinned
+`clang-format` and the repository's `.clang-format` file.
 
 The containers use `shutdownAction: stopContainer`, so closing the editor stops
 the container but keeps the image and the mounted state directories for the next

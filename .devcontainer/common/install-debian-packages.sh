@@ -39,6 +39,7 @@ COMMON_PACKAGES=(
   python3
   python3-pip
   python3-setuptools
+  pipx
 )
 
 QT5_PACKAGES=(

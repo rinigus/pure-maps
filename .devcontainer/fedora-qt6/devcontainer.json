@@ -43,6 +43,8 @@
       "settings": {
         "cmake.configureOnOpen": true,
         "cmake.useCMakePresets": "always",
+        "C_Cpp.clang_format_path": "/usr/local/bin/clang-format",
+        "C_Cpp.clang_format_style": "file",
         "qt-core.additionalQtPaths": [
           {
             "name": "Qt-6-fedora",
