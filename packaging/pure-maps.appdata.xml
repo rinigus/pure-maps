@@ -47,6 +47,26 @@
  </screenshots>
  <metadata_license>CC-BY-SA-3.0</metadata_license>
  <releases>
+   <release  version="4.0.0" date="2026-12-23">
+     <description>
+       <ul>
+         <li>Add Qt6 support with Kirigami and Qt Quick Controls platforms</li>
+         <li>Revamp development environment with devcontainers, CMake presets, and CI builds</li>
+         <li>Add TomTom maps, traffic, routing, and search [solboki]</li>
+         <li>Support degrees, minutes, and seconds coordinates in search [dudpatil07]</li>
+         <li>Add routing to DBus API [MrCyjaneK]</li>
+         <li>Fix offline map connections using IPv4 [Danfro]</li>
+         <li>Fix Photon search language handling [patriziotufarolo]</li>
+         <li>Fix GeoClue authentication desktop ID [tpikonen]</li>
+         <li>Set map fonts according to provider</li>
+         <li>Improve positioning and routing validation</li>
+         <li>Update translations</li>
+         <li>Update documentation [thehanslevi]</li>
+         <li>Remove obsolete build files [jmlich]</li>
+         <li>[ubuntu touch] Make Mimic patches conditional on build option [Danfro]</li>
+       </ul>
+     </description>
+   </release>
    <release  version="3.5.1" date="2026-05-30">
      <description>
        <ul>

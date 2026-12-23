@@ -18,7 +18,7 @@ Name: harbour-pure-maps
 Name: pure-maps
 %endif
 
-Version: 3.5.1
+Version: 4.0.0
 Release: 1
 
 Summary: Maps and navigation

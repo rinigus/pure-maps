@@ -1,3 +1,21 @@
+2026-12-23: Pure Maps 4.0.0
+===========================
+
+* Add Qt6 support with Kirigami and Qt Quick Controls platforms
+* Revamp development environment with devcontainers, CMake presets, and CI builds
+* Add TomTom maps, traffic, routing, and search [solboki]
+* Support degrees, minutes, and seconds coordinates in search [dudpatil07]
+* Add routing to DBus API [MrCyjaneK]
+* Fix offline map connections using IPv4 [Danfro]
+* Fix Photon search language handling [patriziotufarolo]
+* Fix GeoClue authentication desktop ID [tpikonen]
+* Set map fonts according to provider
+* Improve positioning and routing validation
+* Update translations
+* Update documentation [thehanslevi]
+* Remove obsolete build files [jmlich]
+* [ubuntu touch] Make Mimic patches conditional on build option [Danfro]
+
 2026-05-30: Pure Maps 3.5.1
 ===========================
 
