@@ -33,7 +33,7 @@ Python {
         py.error.connect(handleError);
 
         addImportPath(dataDirectory);
-        addImportPath(Qt.resolvedUrl(dataDirectory + "/thirdparty/gpxpy"));
+        addImportPath(dataDirectory + "/thirdparty/gpxpy");
         importModule("poor", function() {
             py.call("poor.main", [], function() {
                 py.ready = true;
