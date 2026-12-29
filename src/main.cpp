@@ -135,10 +135,12 @@ int main(int argc, char *argv[]) {
   }
 #endif
 
-  // Audio setup based on https://github.com/qt/qtmultimedia/commit/1c5ea95
-  QByteArray envVar = qgetenv("NEMO_RESOURCE_CLASS_OVERRIDE");
-  if (envVar.isEmpty())
-    qputenv("NEMO_RESOURCE_CLASS_OVERRIDE", "navigator");
+  // Disabled as it seems to not work on devices
+  // // Audio setup based on https://github.com/qt/qtmultimedia/commit/1c5ea95
+  // // Should be used with audioRole: Audio.NotificationRole in QML Audio
+  // QByteArray envVar = qgetenv("NEMO_RESOURCE_CLASS_OVERRIDE");
+  // if (envVar.isEmpty())
+  //   qputenv("NEMO_RESOURCE_CLASS_OVERRIDE", "navigator");
 
   // ////////////////////////////
   // QML setup
