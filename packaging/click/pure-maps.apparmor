@@ -4,7 +4,8 @@
         "keep-display-on",
         "location",
         "content_exchange",
-        "networking"
+        "networking",
+        "sensors"
     ],
     "policy_version": "@APPARMOR_POLICY@"
 }
