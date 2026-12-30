@@ -10,6 +10,7 @@
     "DISPLAY": "${localEnv:DISPLAY}",
     "WAYLAND_DISPLAY": "/tmp/host-wayland/${localEnv:WAYLAND_DISPLAY}",
     "QT_QPA_PLATFORM": "wayland",
+    "QT_QPA_PLATFORMTHEME": "kde",
     "XAUTHORITY": "/home/dev/.Xauthority",
     "DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/host-dbus/session-bus",
     "PULSE_SERVER": "unix:/tmp/host-pulse/native",

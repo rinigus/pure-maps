@@ -48,6 +48,7 @@ RUN dnf install -y \
         which \
         xz \
         zlib-devel \
+    && dnf install -y --setopt=install_weak_deps=False plasma-integration \
     && dnf clean all
 
 RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin \
