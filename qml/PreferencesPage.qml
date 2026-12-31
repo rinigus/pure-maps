@@ -1009,9 +1009,14 @@ PagePL {
 
                     function test() {
                         if (voice.active) {
-                            var txt = languageComboBox.languages[languageComboBox.languageIndex].text;
-                            voice.prepare(txt);
-                            voice.play(txt);
+                            for (var i = 0; i < languageComboBox.languages.length; i++) {
+                                var language = languageComboBox.languages[i];
+                                if (language.key === languageComboBox.key) {
+                                    voice.prepare(language.text);
+                                    voice.play(language.text);
+                                    break;
+                                }
+                            }
                         }
                     }
                 }
