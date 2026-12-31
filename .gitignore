@@ -12,6 +12,7 @@ dist
 rpm/*.rpm
 tools/apikeys.py
 /build*/
+/install*/
 /.clickable/
 /.devcontainer/state/
 /clickable.yaml

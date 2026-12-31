@@ -2,29 +2,12 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "debug-kirigami-qt5",
-      "displayName": "Debug Kirigami Qt5",
+      "name": "debug-base",
+      "hidden": true,
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "FLAVOR": "kirigami",
-        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
-        "RUN_FROM_SOURCE": "ON",
-        "USE_BUNDLED_GPXPY": "ON",
-        "USE_BUNDLED_GEOCLUE2": "ON",
-        "CMAKE_BUILD_TYPE": "Debug",
-        "APP_ORG": "io.github.rinigus"
-      }
-    },
-    {
-      "name": "debug-qtcontrols6",
-      "displayName": "Debug QtControls Qt6",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build",
-      "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "FLAVOR": "qtcontrols6",
         "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
         "RUN_FROM_SOURCE": "ON",
         "USE_BUNDLED_GPXPY": "ON",
@@ -36,17 +19,33 @@
     {
       "name": "debug-kirigami6",
       "displayName": "Debug Kirigami Qt6",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build",
+      "inherits": "debug-base",
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "FLAVOR": "kirigami6",
-        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
-        "RUN_FROM_SOURCE": "ON",
-        "USE_BUNDLED_GPXPY": "ON",
-        "USE_BUNDLED_GEOCLUE2": "ON",
-        "CMAKE_BUILD_TYPE": "Debug",
-        "APP_ORG": "io.github.rinigus"
+        "FLAVOR": "kirigami6"
+      }
+    },
+    {
+      "name": "debug-install-kirigami6",
+      "displayName": "Debug Kirigami Qt6 With Install",
+      "inherits": "debug-kirigami6",
+      "cacheVariables": {
+        "RUN_FROM_SOURCE": "OFF"
+      }
+    },
+    {
+      "name": "debug-qtcontrols6",
+      "displayName": "Debug QtControls Qt6",
+      "inherits": "debug-base",
+      "cacheVariables": {
+        "FLAVOR": "qtcontrols6"
+      }
+    },
+    {
+      "name": "debug-kirigami-qt5",
+      "displayName": "Debug Kirigami Qt5",
+      "inherits": "debug-base",
+      "cacheVariables": {
+        "FLAVOR": "kirigami"
       }
     }
   ]
