@@ -50,8 +50,9 @@ ComboBoxPL {
         if (index < 0)
             index = 0;
 
-        index = model.indexOf(languages[index].name);
-        comboBox.currentIndex = index;
+        // set here too: onCurrentIndexChanged does not run when the language is the first one in the sorted model
+        languageIndex = index;
+        comboBox.currentIndex = model.indexOf(languages[index].name);
     }
     onCurrentIndexChanged: {
         if (comboBox.currentIndex < 0) return;
