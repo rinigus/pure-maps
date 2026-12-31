@@ -50,7 +50,7 @@ PagePL {
     property alias  nearText: nearButton.text
     property string queryType: ""
     property string queryName: ""
-    property var    params: {}
+    property var    params: ({})
     property real   radius: 1000
 
     // Offer a different selection of radii depending on the user's

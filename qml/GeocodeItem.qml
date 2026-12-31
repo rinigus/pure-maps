@@ -54,7 +54,7 @@ Item {
     property var    _autocompletions: []
     property var    _history: []
     property string _prevAutocompleteQuery: "."
-    property var    _resultDetails: {}
+    property var    _resultDetails: ({})
     property bool   _searchDone: false
     property string _searchError: ""
     property var    _searchHits: []

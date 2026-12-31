@@ -121,7 +121,7 @@ DialogPL {
     property alias  fromQuery: fromButton.query
     property alias  fromText: fromButton.text
     property alias  optimized: optimizeSwitch.checked
-    property var    params: {}
+    property var    params: ({})
     property string routerName
     property alias  to: toButton.coordinates
     property bool   toNeeded: true

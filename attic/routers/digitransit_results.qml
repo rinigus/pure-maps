@@ -25,7 +25,7 @@ PagePL {
 
     property bool   loading: true
     property bool   populated: false
-    property var    results: {}
+    property var    results: ({})
     property string toText
 
     // Column widths to be set based on data.
