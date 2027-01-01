@@ -46,8 +46,22 @@
   </screenshot>
  </screenshots>
  <metadata_license>CC-BY-SA-3.0</metadata_license>
- <releases>
-   <release  version="4.0.0" date="2026-12-23">
+  <releases>
+    <release  version="4.1.0" date="2027-01-01">
+      <description>
+        <ul>
+          <li>Allow HERE search and routing in online and mixed profiles</li>
+          <li>Fix TomTom maneuver positions and missing URL prefixes</li>
+          <li>Streamline the language selector and fix selection of the first language [jmlich]</li>
+          <li>Disable the Nemo audio class override</li>
+          <li>Update translations</li>
+          <li>Small other changes</li>
+          <li>[ubuntu touch] Enable the compass in the confined app [jmlich]</li>
+          <li>[ubuntu touch] Fix Python import paths [jonnius]</li>
+        </ul>
+      </description>
+    </release>
+    <release  version="4.0.0" date="2026-12-23">
      <description>
        <ul>
          <li>Add Qt6 support with Kirigami and Qt Quick Controls platforms</li>

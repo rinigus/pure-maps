@@ -1,3 +1,15 @@
+2027-01-01: Pure Maps 4.1.0
+===========================
+
+* Allow HERE search and routing in online and mixed profiles
+* Fix TomTom maneuver positions and missing URL prefixes
+* Streamline the language selector and fix selection of the first language [jmlich]
+* Disable the Nemo audio class override
+* Update translations
+* Small other changes
+* [ubuntu touch] Enable the compass in the confined app [jmlich]
+* [ubuntu touch] Fix Python import paths [jonnius]
+
 2026-12-23: Pure Maps 4.0.0
 ===========================
 

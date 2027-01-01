@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10.0)
 
 project(pure-maps
-    VERSION 4.0.0
+    VERSION 4.1.0
     DESCRIPTION "Maps and navigation")
 
 # options
