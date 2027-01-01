@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:14+0200\n"
+"POT-Creation-Date: 2027-01-01 16:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -288,12 +288,12 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: routers/here.py:319 routers/tomtom.py:235
+#: routers/here.py:319 routers/tomtom.py:256
 #, python-brace-format
 msgid "Continue for {distance}"
 msgstr ""
 
-#: routers/here.py:332 routers/tomtom.py:197
+#: routers/here.py:332 routers/tomtom.py:217
 msgid "Arrive at your destination"
 msgstr ""
 
@@ -317,7 +317,7 @@ msgstr ""
 msgid "Disembark the ferry"
 msgstr ""
 
-#: routers/here.py:355 routers/tomtom.py:195
+#: routers/here.py:355 routers/tomtom.py:215
 msgid "Start navigation"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgstr ""
 msgid "Make a U-turn"
 msgstr ""
 
-#: routers/tomtom.py:152
+#: routers/tomtom.py:153
 msgid "TomTom request failed, check API key, quota and connection"
 msgstr ""
 
@@ -1983,27 +1983,27 @@ msgid ""
 "installed separately. Sailfish OS users can find the engines at Chum."
 msgstr ""
 
-#: qml/PreferencesPage.qml:1022
+#: qml/PreferencesPage.qml:1027
 msgid "Development"
 msgstr ""
 
-#: qml/PreferencesPage.qml:1029
+#: qml/PreferencesPage.qml:1034
 msgid ""
 "The following options are for development only. Please don't change them "
 "unless you know what you are doing."
 msgstr ""
 
-#: qml/PreferencesPage.qml:1037
+#: qml/PreferencesPage.qml:1042
 msgid ""
 "Sets current position to the center of the current map view. Remember to "
 "disable GPS positioning when using this option."
 msgstr ""
 
-#: qml/PreferencesPage.qml:1038
+#: qml/PreferencesPage.qml:1043
 msgid "Set position to the map center"
 msgstr ""
 
-#: qml/PreferencesPage.qml:1045
+#: qml/PreferencesPage.qml:1050
 msgid "Show current zoom level"
 msgstr ""
 
