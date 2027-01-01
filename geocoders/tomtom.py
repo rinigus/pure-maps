@@ -130,6 +130,11 @@ def parse_result(result):
         title, description = split_address(address, full)
         label = full
     categories = poi.get("categories", None) or []
+    url = (poi.get("url") or "").strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    elif url and "://" not in url:
+        url = "https://" + url
     # prefer the point to drive to over the centre of the place
     x, y = float(result.position.lon), float(result.position.lat)
     for entry in result.get("entryPoints", None) or []:
@@ -144,7 +149,7 @@ def parse_result(result):
         title=title,
         description=description,
         phone=poi.get("phone", ""),
-        link=poi.get("url", ""),
+        link=url,
         x=x,
         y=y,
     )
