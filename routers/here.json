@@ -9,5 +9,5 @@
     "keys": ["HERE_APIKEY"],
     "name": "HERE",
     "source": "here.com",
-    "profiles": ["HERE"]
+    "profiles": ["HERE", "mixed", "online"]
 }
