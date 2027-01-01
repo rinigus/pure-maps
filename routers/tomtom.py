@@ -25,6 +25,7 @@ import copy
 import poor
 import urllib.parse
 
+from collections import defaultdict
 from poor.i18n import _
 from poor.i18n import __
 from poor.util import format_distance
@@ -166,18 +167,37 @@ def route(locations, params):
 def parse_result(locations, result, mode, lang):
     """Parse and return route."""
     language = lang.replace("-", "_")
+
+    instructions = []
+    if "guidance" in result and "instructions" in result.guidance:
+        instructions = result.guidance.instructions
+
+    # TomTom may place an instruction between geometry points. The navigator
+    # needs every maneuver coordinate to be present in the route geometry.
+    insertions = defaultdict(list)
+    for ins in instructions:
+        index = ins.get("pointIndex")
+        if index is not None:
+            insertions[index].append(ins.point)
+
     X, Y, LocPointInd = [], [], [0]
+    point_index = 0
     for leg in result.legs:
         for p in leg.points:
             X.append(float(p.longitude))
             Y.append(float(p.latitude))
+            for point in insertions.get(point_index, []):
+                x, y = float(point.longitude), float(point.latitude)
+                if (x, y) != (X[-1], Y[-1]):
+                    X.append(x)
+                    Y.append(y)
+            point_index += 1
         LocPointInd.append(len(X) - 1)
+
     # legs are split at waypoints; be defensive if the counts differ
     if len(LocPointInd) != len(locations):
         LocPointInd = [0] + [-1] * (len(locations) - 2) + [len(X) - 1]
-    instructions = []
-    if "guidance" in result and "instructions" in result.guidance:
-        instructions = result.guidance.instructions
+
     maneuvers = []
     for i, ins in enumerate(instructions):
         if i + 1 < len(instructions):
@@ -196,6 +216,7 @@ def parse_result(locations, result, mode, lang):
             dict(x=X[-1], y=Y[-1], icon="arrive", duration=0,
                  narrative=__("Arrive at your destination", language)),
         ]
+
     route = dict(x=X, y=Y,
                  locations=locations,
                  location_indexes=LocPointInd,
